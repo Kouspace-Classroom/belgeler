@@ -9,7 +9,7 @@ Git bilmene gerek yok, her şey tarayıcıdan.
 ## Adımlar
 
 1. **İlk sefer:** GitHub'dan gelen davet e-postasını (ya da `github.com/notifications`) aç ve **Accept invitation**'a bas. Sonra repona git: `github.com/Kouspace-Classroom/odev-<kullanici>`
-2. Reponun ana sayfasında kal.
+2. Görevin teslim klasörüne gir: `gorev-<no>/` (örn. `gorev-1.1/`). Klasör senin için hazır açılmıştır; içindeki README dosyanın tam adını söyler.
 3. **Add file → Upload files**. Dosyalarını sürükle bırak (`gorev-<no>-<ad>-<soyad>.pdf` + kaynak dosyalar, bkz. [S-02](../standartlar/S-02-teslim-rapor.md)).
 4. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini işaretle.
 5. Commit mesajına kısa açıklama yaz: `Görev 1 teslimi`.
