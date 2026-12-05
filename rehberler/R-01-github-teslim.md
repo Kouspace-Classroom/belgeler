@@ -2,14 +2,14 @@
 
 **Seviye:** Başlangıç  
 **Süre:** ~10 dk  
-**Gerekenler:** GitHub hesabı, sana açılmış `odev-<kullanici>` reposu
+**Gerekenler:** GitHub hesabı. Reponu sen açmazsın: kullanıcı adını mentöre verdiğinde `odev-<kullanici>` reposu sana otomatik açılır ve davet gelir.
 
 Git bilmene gerek yok, her şey tarayıcıdan.
 
 ## Adımlar
 
-1. Kendi reponu aç: `github.com/<org>/odev-<kullanici>`
-2. Reponun ana sayfasında kal (ya da teslim için açtığın `gorev-<no>` klasörüne gir).
+1. **İlk sefer:** GitHub'dan gelen davet e-postasını (ya da `github.com/notifications`) aç ve **Accept invitation**'a bas. Sonra repona git: `github.com/Kouspace-Classroom/odev-<kullanici>`
+2. Reponun ana sayfasında kal.
 3. **Add file → Upload files**. Dosyalarını sürükle bırak (`gorev-<no>-<ad>-<soyad>.pdf` + kaynak dosyalar, bkz. [S-02](../standartlar/S-02-teslim-rapor.md)).
 4. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini işaretle.
 5. Commit mesajına kısa açıklama yaz: `Görev 1 teslimi`.
