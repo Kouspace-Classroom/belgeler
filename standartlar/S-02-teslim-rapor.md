@@ -5,7 +5,7 @@
 
 ## Kurallar
 
-1. **ZORUNLU:** Rapor **PDF** olarak teslim edilir, `.docx` değil. Dosya adı `gorev-<no>-<ad>-<soyad>.pdf` olur, örn. `gorev-1.1-ayse-yilmaz.pdf` (Türkçe karakter ve boşluk yok, bkz. [S-01](S-01-dosya-isimlendirme.md)). PDF'siz teslim tamamlanmış olmaz.
+1. **ZORUNLU:** Rapor **PDF** olarak teslim edilir, `.docx` değil. Dosya adı `gorev-<no>-<ad>-<soyad>.pdf` olur, örn. `gorev-1.1-ayse-yilmaz.pdf` (Türkçe karakter ve boşluk yok, bkz. [S-01](S-01-dosya-isimlendirme.md)). PDF'siz teslim tamamlanmış olmaz. Sistem teslimi bu dosya adından tanır ve sıradaki görevi açar; adı yanlış yazılan rapor teslim sayılmaz.
 2. **ZORUNLU:** Kaynak dosyalar (`.ork`, `.SLDPRT`, Altium projesi, kod) rapora ek olarak yüklenir.
 3. **ZORUNLU:** Rapordaki her sayı / grafik nereden geldiğini söyler (simülasyon, ölçüm, hesap).
 4. **ZORUNLU:** Tek dosya 100 MB'ı geçemez. Geçiyorsa mentöre sor.
