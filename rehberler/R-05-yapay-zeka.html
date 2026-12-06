@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>R-05 Yapay Zekâ Kullanımı</title>
+<style>@page{size:A4;margin:24mm 22mm 22mm}
+body{font-family:Calibri,Carlito,sans-serif;color:#000;font-size:11pt;line-height:1.38}
+.ust{display:flex;justify-content:space-between;align-items:center}.ust img{width:60mm}
+.ust .kurum{text-align:right;font-weight:bold}.ust .kurum div:first-child{font-size:14pt}.ust .kurum div:last-child{font-size:12pt;color:#8A4427}
+.bakir{border-bottom:1.5px solid #8A4427;margin:6px 0 14px}.gri{border-bottom:.75px solid #999;margin:8px 0 12px}
+.etiket{color:#8A4427;font-size:10pt;font-weight:bold;letter-spacing:2px}
+h1{font-size:18pt;margin:2px 0 10px}.alan{display:grid;grid-template-columns:30mm 6mm auto}
+h2{font-size:13pt;color:#8A4427;border-bottom:1px solid #8A4427;padding-bottom:2px;margin-top:20px;page-break-after:avoid}
+h3{font-size:11pt;margin:12px 0 2px;page-break-after:avoid}p{text-align:justify}
+table{border-collapse:collapse;width:100%;font-size:10pt;border-top:1.5px solid #000;border-bottom:1.5px solid #000;page-break-inside:avoid;margin:6px 0}
+th{text-align:left;border-bottom:.75px solid #000;padding:2px 6px}td{padding:2px 6px;vertical-align:top}tr{page-break-inside:avoid}
+code{font-family:Consolas,monospace;font-size:9.5pt}
+.not{border-left:2px solid #8A4427;padding:3px 9px;margin:8px 0;color:#333;page-break-inside:avoid}
+svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break-inside:avoid}
+.kurallar{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:8px 0}
+.kural{display:flex;gap:9px;border:1px solid #d9cbc3;border-radius:6px;padding:7px 9px;page-break-inside:avoid;font-size:10pt;line-height:1.35}
+.kno{flex:none;width:22px;height:22px;border-radius:50%;background:#8A4427;color:#fff;text-align:center;line-height:22px;font-weight:bold}
+</style></head><body>
+
+<div class="ust"><img src="../sablonlar/gorsel/logo-acik.png"><div class="kurum"><div>KOCAELİ ÜNİVERSİTESİ</div><div>KOUSpace Roket Takımı</div></div></div><div class="bakir"></div>
+<div class="etiket">REHBER R-05</div><h1>Yapay Zekâ Kullanımı</h1>
+<div class="alan"><span>Seviye</span><span>:</span><span>Başlangıç</span><span>Süre</span><span>:</span><span>~50 dk</span><span>Gerekenler</span><span>:</span><span>Bir yapay zekâ asistanı hesabı (Claude, ChatGPT veya Gemini)</span></div><div class="gri"></div>
+<p>Önce modelin nasıl çalıştığını, sonra ona nasıl doğru iş verileceğini öğreniyoruz. Son bölümlerde yapay zekânın bilgisayarda kendi başına iş yaptığı ajanlara geçiyoruz. Burada geçmeyen terimler en sondaki sözlükte.</p>
+
+<h2>1. Model nasıl çalışır?</h2>
+<p>Asistanların arkasında <b>büyük dil modeli (LLM)</b> vardır. Model bilgiyi bir ansiklopediden okumaz; verilen metne bakıp <b>sıradaki en olası kelimeyi</b> tahmin eder, ekler ve tekrar tahmin eder. Bütün cevaplar böyle kelime kelime üretilir. Bu yüzden çok akıcı yazar ama her zaman doğruyu söylemez.</p>
+<div class="merkez"><svg viewBox="0 0 620 130" font-family="Calibri,sans-serif" font-size="12">
+<defs><marker id="k1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#000"/></marker></defs>
+<rect x="5" y="40" width="210" height="44" rx="6" fill="#f6f2ef" stroke="#999"/>
+<text x="110" y="59" text-anchor="middle">“Roketin en yüksek</text><text x="110" y="75" text-anchor="middle">noktasına … denir”</text>
+<rect x="245" y="32" width="90" height="60" rx="8" fill="#8A4427"/><text x="290" y="67" text-anchor="middle" fill="#fff" font-weight="bold">Model</text>
+<line x1="217" y1="62" x2="241" y2="62" stroke="#000" marker-end="url(#k1)"/><line x1="337" y1="62" x2="361" y2="62" stroke="#000" marker-end="url(#k1)"/>
+<g font-size="11.5"><text x="370" y="22">apogee</text><rect x="430" y="11" width="140" height="14" fill="#8A4427"/><text x="576" y="22">%88</text>
+<text x="370" y="48">tepe</text><rect x="430" y="37" width="14" height="14" fill="#c9a593"/><text x="450" y="48">%7</text>
+<text x="370" y="74">zirve</text><rect x="430" y="63" width="8" height="14" fill="#c9a593"/><text x="444" y="74">%4</text>
+<text x="370" y="100">muz</text><rect x="430" y="89" width="2" height="14" fill="#c9a593"/><text x="438" y="100" fill="#555">%0,001</text></g>
+<text x="310" y="124" text-anchor="middle" fill="#555">Model en olası kelimeyi seçer, metne ekler ve aynı soruyu tekrar sorar.</text></svg></div>
+
+<h3>Model boyutları</h3>
+<p>Şirketler farklı boyutlarda modeller sunar. Büyük model zor işte daha az hata yapar ama yavaştır ve kullanım hakkını hızlı tüketir; küçük model anında cevap verir ama karmaşık işte yüzeyselleşir.</p>
+<table><tr><th style="width:20%">Boyut</th><th style="width:20%">Örnek (Claude)</th><th>Ne için?</th></tr>
+<tr><td>Küçük</td><td>Haiku</td><td>Kısa çeviri, metin düzeltme, basit özet</td></tr>
+<tr><td>Orta</td><td>Sonnet</td><td>Günlük işlerin çoğu: rapor taslağı, kod, açıklama</td></tr>
+<tr><td>Büyük</td><td>Opus</td><td>Zor analiz, inatçı hata, uzun ve tutarlı belge</td></tr></table>
+<div class="not">Orta modelle başla. Cevap yüzeysel kalıyor veya model aynı hatayı tekrarlıyorsa büyük modele geç. Basit işte büyük model kaliteyi artırmaz, sadece bekletir ve hakkını tüketir.</div>
+<h3>Efor (düşünme seviyesi)</h3>
+<p>Yeni modeller cevap vermeden önce kendi içinde bir <b>düşünme</b> aşamasından geçebilir: problemi parçalar, seçenekleri dener, kendi hatasını kontrol eder. Efor ayarı bu aşamanın ne kadar süreceğini belirler. Düşünme de token harcar; yüksek efor hem daha uzun bekleme hem daha fazla kullanım hakkı demektir.</p>
+<table><tr><th style="width:50%">Yüksek efor işe yarar</th><th>Düşük efor yeter</th></tr>
+<tr><td>Hesap ve formül içeren sorular</td><td>Çeviri, yazım düzeltme</td></tr>
+<tr><td>Nedenini bulamadığın bir hata</td><td>Kısa e-posta, başlık önerisi</td></tr>
+<tr><td>Çok adımlı plan (ör. test uçuşu kontrol listesi)</td><td>Bildiğin bir konuyu özetletmek</td></tr></table>
+<div class="not">Cevap hızlı ama mantık hatalıysa önce eforu artır; olmazsa daha büyük modele geç.</div>
+
+<h3>Token</h3>
+<p>Model metni harf harf ya da kelime kelime değil, <b>token</b> denen parçalarla okur. Sık kullanılan kelimeler tek token olur; uzun veya nadir kelimeler birkaç parçaya bölünür. Türkçe ekli bir dil olduğu için aynı cümle İngilizcesinden genelde daha fazla token tutar.</p>
+<div class="merkez"><svg viewBox="0 0 620 60" font-family="Calibri,sans-serif" font-size="12">
+<g fill="#f6f2ef" stroke="#8A4427" stroke-width="1.2"><rect x="118" y="8" width="70" height="28" rx="4"/><rect x="192" y="8" width="70" height="28" rx="4"/><rect x="266" y="8" width="38" height="28" rx="4"/><rect x="308" y="8" width="38" height="28" rx="4"/><rect x="350" y="8" width="56" height="28" rx="4"/><rect x="410" y="8" width="64" height="28" rx="4"/><rect x="478" y="8" width="28" height="28" rx="4"/></g>
+<g text-anchor="middle"><text x="153" y="27">Roket</text><text x="227" y="27">lerimiz</text><text x="285" y="27">in</text><text x="327" y="27">ap</text><text x="378" y="27">ogee</text><text x="442" y="27">değeri</text><text x="492" y="27">?</text></g>
+<text x="310" y="54" text-anchor="middle" fill="#555">Temsili bölünme; gerçek bölünme modele göre değişir.</text></svg></div>
+<p>Token neden önemli? Çünkü asistanlardaki <b>her sınır token ile ölçülür</b>: bir sohbete ne kadar dosya sığacağı, günlük kullanım hakkın, API’de ödeyeceğin ücret.</p>
+<div class="not">200 sayfalık bir PDF’i “3. bölümü özetle” demek için yükleme; sadece ilgili sayfaları ver. Hakkın çabuk bitiyorsa sebep genelde büyük dosyalar ve çok uzun sohbetlerdir.</div>
+
+<h3>Context window (bağlam penceresi)</h3>
+<p>Model sohbeti hatırlamaz; her cevapta <b>sohbetin tamamını baştan okur</b>. Bir seferde okuyabildiği en fazla token miktarına context window denir. Pencere dolunca eski kısımlar özetlenir veya atılır, detaylar kaybolur.</p>
+<div class="merkez"><svg viewBox="0 0 620 150" font-family="Calibri,sans-serif" font-size="11">
+<g font-weight="bold"><text x="5" y="30">Sohbet başı</text><text x="5" y="72">Uzun sohbet</text><text x="5" y="114">Pencere doldu</text></g>
+<g stroke="#000" fill="#fff"><rect x="100" y="12" width="510" height="26" rx="4"/><rect x="100" y="54" width="510" height="26" rx="4"/><rect x="100" y="96" width="510" height="26" rx="4"/></g>
+<rect x="100" y="12" width="55" height="26" rx="4" fill="#555"/><rect x="155" y="12" width="70" height="26" fill="#8A4427"/>
+<rect x="100" y="54" width="55" height="26" rx="4" fill="#555"/><rect x="155" y="54" width="85" height="26" fill="#c9a593"/><rect x="240" y="54" width="320" height="26" fill="#8A4427"/>
+<rect x="100" y="96" width="55" height="26" rx="4" fill="#555"/><rect x="155" y="96" width="105" height="26" fill="#d9cbc3" stroke="#8A4427" stroke-dasharray="4 3"/><rect x="260" y="96" width="120" height="26" fill="#8A4427"/>
+<g fill="#fff" text-anchor="middle"><text x="127" y="29">kurallar</text><text x="190" y="29">sohbet</text><text x="127" y="71">kurallar</text><text x="400" y="71">sohbet geçmişi</text><text x="127" y="113">kurallar</text><text x="320" y="113">son mesajlar</text></g>
+<g text-anchor="middle"><text x="197" y="71">dosyalar</text><text x="207" y="113" fill="#8A4427" font-weight="bold">eskiler özetlendi</text>
+<text x="417" y="29" fill="#555">bol yer var</text><text x="585" y="71" fill="#a33" font-weight="bold">%90</text><text x="495" y="113" fill="#555">detaylar kayboldu</text></g>
+<text x="310" y="143" text-anchor="middle" fill="#555">Masaya sığmayan kâğıt kaldırılır.</text></svg></div>
+<p>Pencere dolmaya yaklaştığında model baştaki kuralını unutur, düzelttiğin hatayı geri getirir veya kendini tekrar eder. Bazı araçlarda <code>/</code> ile başlayan komutlarla sohbeti özetletebilir ya da temizleyebilirsin.</p>
+<div class="not">Her yeni konuya yeni sohbet aç. Model şaşırmaya başladıysa “şimdiye kadar ne yaptık, özetle” de ve özeti yeni sohbete taşı.</div>
+
+<h3>Halüsinasyon</h3>
+<p>Model “doğru olanı” değil <b>“en olası görüneni”</b> yazar. Bir konuda bilgisi zayıfsa durup “bilmiyorum” demek yerine kulağa doğru gelen bir cevap üretebilir; en tehlikelisi bunu <b>çok emin bir dille</b> söylemesidir. En sık şu yerlerde görülür:</p>
+<ul><li><b>Kaynak ve atıflar:</b> var olmayan makale veya kitap.</li>
+<li><b>Sayılar:</b> motor itki değeri, malzeme yoğunluğu, sensör adresi.</li>
+<li><b>Niş konular:</b> bir programın belirli sürümündeki menü adı.</li>
+<li><b>Kod:</b> var olmayan bir fonksiyon veya kütüphane.</li></ul>
+<div class="not">Bilgiyi sen ver (datasheet’i, raporu yükle, “sadece bu belgeye göre cevapla” de), “emin değilsen söyle” diye ekle ve rapora girecek her sayıyı kaynağından kendin kontrol et.</div>
+
+<h3>Multimodal: anlatma, göster</h3>
+<p>Modeller metnin yanında <b>görsel, ekran görüntüsü, PDF ve tablo</b> da okuyabilir. Derdini uzun uzun anlatmak yerine doğrudan göster:</p>
+<ul><li>Hata mesajının <b>ekran görüntüsü</b>: “bu ne demek, nasıl düzeltirim?”</li>
+<li>Sensörün <b>datasheet PDF’i</b>: “I2C adresi ve besleme voltajı ne?”</li>
+<li>OpenRocket’tan bir <b>grafik</b>: “bu uçuş profilinde gariplik var mı?”</li>
+<li>Kâğıda çizdiğin bir <b>şema</b>: “bunu temiz bir blok diyagrama çevir.”</li></ul>
+<p>Bulanık ve küçük yazılı görüntülerde model sayıları yanlış okuyabilir; görselden okunan değerleri kontrol et.</p>
+
+<h2>2. Doğru iş vermek: prompt</h2>
+<p><b>Prompt</b>, modele verdiğin talimattır. Model senin kafandakini bilemez; ne kadar net anlatırsan cevap o kadar işe yarar. İyi bir prompt dört şeyi söyler:</p>
+<table><tr><th style="width:14%">Parça</th><th style="width:32%">Soru</th><th>Örnek</th></tr>
+<tr><td><b>Rol</b></td><td>Kim gibi davransın?</td><td>“Roket mühendisi gibi anlat.”</td></tr>
+<tr><td><b>Görev</b></td><td>Ne istiyorsun?</td><td>“Stabilite marjını açıkla.”</td></tr>
+<tr><td><b>Bağlam</b></td><td>Neden, kim için, ne biliniyor?</td><td>“Takıma yeni girdim, OpenRocket’ta 0.8 cal çıktı.”</td></tr>
+<tr><td><b>Format</b></td><td>Nasıl görünsün?</td><td>“5 madde, en fazla yarım sayfa.”</td></tr></table>
+<table><tr><th style="width:32%">Belirsiz</th><th>Net</th></tr>
+<tr><td style="color:#a33">“Kodum çalışmıyor.”</td><td style="color:#2e6b33">“Arduino’da BMP280 okuması hep 0. Kodum ve seri monitör çıktısı aşağıda. Olası sebepleri önem sırasına göre sırala.”</td></tr>
+<tr><td style="color:#a33">“Bana rapor yaz.”</td><td style="color:#2e6b33">“1.2 görevinin apogee analizi için giriş paragrafı yaz. Akademik ama sade, 120 kelimeyi geçmesin.”</td></tr></table>
+<ul><li><b>Örnek ver:</b> istediğin çıktıya benzer bir örnek göstermek uzun açıklamadan daha etkilidir.</li>
+<li><b>Adım adım iste:</b> zor problemlerde “önce planla, sonra çöz” de.</li>
+<li><b>Sohbetle düzelt:</b> ilk cevap mükemmel olmak zorunda değil; “daha kısa”, “daha basit anlat” de.</li>
+<li><b>Kalıcı kurallar:</b> her seferinde tekrar ettiğin tercihleri asistanın <b>memory</b> veya proje talimatları bölümüne bir kere yaz.</li></ul>
+
+<h2>3. Yapay zekâ bilgisayarda iş yapınca: ajanlar</h2>
+<p>Model tek başına sadece metin üretir. Onu saran program (<b>harness</b>) modele araç verir: dosya okuma ve yazma, terminalde komut çalıştırma, web’de arama. Bu araçları kullanarak hedefe ulaşana kadar çalışan yapay zekâya <b>ajan</b> denir. Ajanlar tıklayamaz ama yazıp okuyabilir; bu yüzden çoğu <b>terminalde (CLI)</b> çalışır: komutu yazar, çıktıyı okur, sonraki adıma karar verir.</p>
+<div class="merkez"><svg viewBox="0 0 620 140" font-family="Calibri,sans-serif" font-size="12">
+<defs><marker id="k2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#000"/></marker></defs>
+<g fill="#f6f2ef" stroke="#8A4427" stroke-width="1.5"><rect x="10" y="20" width="125" height="50" rx="6"/><rect x="170" y="20" width="125" height="50" rx="6"/><rect x="330" y="20" width="125" height="50" rx="6"/></g>
+<rect x="490" y="20" width="120" height="50" rx="6" fill="#8A4427"/>
+<g text-anchor="middle"><text x="72" y="42" font-weight="bold">Görevi anla</text><text x="72" y="58" fill="#555" font-size="10.5">“grafiği çiz”</text>
+<text x="232" y="42" font-weight="bold">Planla</text><text x="232" y="58" fill="#555" font-size="10.5">hangi dosyalar?</text>
+<text x="392" y="42" font-weight="bold">Araç kullan</text><text x="392" y="58" fill="#555" font-size="10.5">oku, yaz, çalıştır</text>
+<text x="550" y="42" font-weight="bold" fill="#fff">Kontrol et</text><text x="550" y="58" fill="#fff" font-size="10.5">oldu mu?</text></g>
+<g stroke="#000"><line x1="137" y1="45" x2="166" y2="45" marker-end="url(#k2)"/><line x1="297" y1="45" x2="326" y2="45" marker-end="url(#k2)"/><line x1="457" y1="45" x2="486" y2="45" marker-end="url(#k2)"/>
+<path d="M550,73 V105 H232 V74" fill="none" marker-end="url(#k2)"/></g>
+<text x="390" y="124" text-anchor="middle" fill="#8A4427" font-weight="bold">Hata çıktıysa düzeltip tekrar dener</text></svg></div>
+
+<h3>İzinler</h3>
+<p>Ajan senin bilgisayarında dosya değiştirip komut çalıştırabildiği için riskli adımlardan önce izin ister. Çoğu araçta bunu ayarlayabilirsin:</p>
+<table><tr><th style="width:26%">Ayar</th><th>Ne olur?</th><th style="width:30%">Ne zaman?</th></tr>
+<tr><td><b>Sadece plan</b></td><td>Hiçbir şeyi değiştirmez, okuyup plan çıkarır.</td><td>Büyük bir işe başlamadan önce</td></tr>
+<tr><td><b>Her şeyi sor</b></td><td>Her düzenleme ve komut için onay ister.</td><td>Aracı yeni öğrenirken</td></tr>
+<tr><td><b>Düzenlemeleri kabul et</b></td><td>Dosyaları sormadan değiştirir, komutlar için sorar.</td><td>Ne yaptığını izleyebildiğinde</td></tr>
+<tr><td><b>Hiç sorma</b></td><td>Her şeyi onaysız yapar.</td><td>Kendi bilgisayarında kullanma</td></tr></table>
+<div class="not">“Evet”e basmadan önce komutu oku; anlamadıysan ajana “bu komut ne yapıyor?” diye sor. Silme, push ve kurulum komutlarında iki kere düşün.</div>
+
+<h3>Ajanı genişletmek: MCP ve skill</h3>
+<p><b>MCP</b>, yapay zekâyı dış servislere (GitHub, Google Drive, Slack) bağlayan ortak standarttır; her servis için ayrı kablo yerine tek tip bir fiş gibi. GitHub bağlı bir ajana “bu hafta açılan issue’ları özetle” diyebilirsin. Ajan bu servislere <b>senin yetkinle</b> erişir, sadece gerektiği kadar izin ver.</p>
+<p><b>Skill</b>, bir işin nasıl yapılacağını anlatan talimat ve script paketidir (ör. takımın rapor formatı). Prompt her seferinde yeniden yazılır; skill bir kere yazılır, herkes kullanır. Ajan skill’i sadece işe uyduğunda açar, böylece context window boşuna dolmaz.</p>
+<p><b>Subagent</b>, ana ajanın bir alt işi devrettiği yardımcı ajandır. Kendi ayrı context window’u olduğu için “bütün klasörü tara, sıcaklık sensörü kullanılan dosyaları bul” gibi çok okuma gerektiren işi o yapar, ana ajana sadece sonucu döner; ana sohbet şişmez.</p>
+<p><b>Hook</b>, belli bir olayda her seferinde çalışan komuttur (ör. ajan her dosya düzenlediğinde kod biçimlendiricinin çalışması); ajanın hatırlamasına bağlı değildir. <b>Plugin</b> ise skill, MCP, hook ve komutların tek pakette toplanmış hâlidir; takıma tek seferde dağıtılır.</p>
+
+<h3>Paralel ajanlar</h3>
+<p>Büyük ve bölünebilir işlerde bir <b>ana ajan</b> işi parçalara ayırıp her parçayı ayrı bir ajana verir, sonra sonuçları birleştirir. Bütün ajanların aynı modeli kullanması gerekmez: karar veren ana ajanda büyük model, basit tarama yapan ajanlarda küçük ve ucuz model kullanılır.</p>
+<div class="merkez"><svg viewBox="0 0 620 125" font-family="Calibri,sans-serif" font-size="11.5">
+<defs><marker id="k3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#000"/></marker></defs>
+<rect x="225" y="5" width="170" height="44" rx="6" fill="#8A4427"/><text x="310" y="24" text-anchor="middle" fill="#fff" font-weight="bold">Ana ajan · büyük model</text><text x="310" y="40" text-anchor="middle" fill="#fff" font-size="10.5">böler, birleştirir, kontrol eder</text>
+<g fill="#f6f2ef" stroke="#8A4427" stroke-width="1.3"><rect x="20" y="80" width="170" height="40" rx="6"/><rect x="225" y="80" width="170" height="40" rx="6"/><rect x="430" y="80" width="170" height="40" rx="6"/></g>
+<g text-anchor="middle"><text x="105" y="97" font-weight="bold">Ajan 1 · küçük model</text><text x="105" y="112" fill="#555" font-size="10.5">aviyonik kodunu tara</text>
+<text x="310" y="97" font-weight="bold">Ajan 2 · küçük model</text><text x="310" y="112" fill="#555" font-size="10.5">kurtarma kodunu tara</text>
+<text x="515" y="97" font-weight="bold">Ajan 3 · orta model</text><text x="515" y="112" fill="#555" font-size="10.5">testleri yaz</text></g>
+<g stroke="#000"><line x1="265" y1="51" x2="120" y2="77" marker-end="url(#k3)"/><line x1="310" y1="51" x2="310" y2="77" marker-end="url(#k3)"/><line x1="355" y1="51" x2="500" y2="77" marker-end="url(#k3)"/></g></svg></div>
+<table><tr><th style="width:24%">Rol</th><th style="width:18%">Model</th><th>Neden?</th></tr>
+<tr><td><b>Ana ajan</b></td><td>Büyük</td><td>Planlama, işi doğru bölme, sonuçları birleştirip hatayı yakalama zekâ ister.</td></tr>
+<tr><td><b>Tarama / araştırma</b></td><td>Küçük</td><td>Çok okuyup kısa sonuç döner; hız ve ucuzluk önemli.</td></tr>
+<tr><td><b>Kod yazan / analiz</b></td><td>Orta</td><td>Gerçek iş üretir; çok küçük model yetmeyebilir.</td></tr></table>
+<p>Ama <b>her işte mantıklı değildir</b>:</p>
+<table><tr><th style="width:50%">Paralel ajan mantıklı</th><th>Tek ajan daha iyi</th></tr>
+<tr><td>Birbirinden bağımsız parçalar (üç ayrı modülü incelemek)</td><td>Adımları birbirine bağlı işler (önce veriyi oku, sonra ona göre çiz)</td></tr>
+<tr><td>Çok okuyup kısa sonuç veren işler (tarama, araştırma)</td><td>Birkaç dakikalık küçük işler: bölüp dağıtmak işin kendisinden uzun sürer</td></tr>
+<tr><td>Farklı dosyalara dokunan değişiklikler</td><td>Aynı dosyayı değiştiren işler: ajanlar birbirinin yaptığını ezer</td></tr></table>
+<div class="not">Her ajan projeyi baştan okur; üç ajan kabaca üç kat kullanım hakkı harcar ve her birinin sonucunu senin kontrol etmen gerekir. Önce tek ajanla dene; iş gerçekten bağımsız parçalara bölünüyorsa paralele geç.</div>
+
+<h3>Ajanın kullandığı kod araçları</h3>
+<p><b>Script</b>, belirli bir işi yapan küçük program dosyasıdır. Ajanlar işi elle yapmak yerine sıklıkla script yazıp çalıştırır: 40 dosyayı tek tek yeniden adlandırmak yerine 10 satırlık bir Python script’i yazar.</p>
+<p><b>Kütüphane</b>, başkalarının yazıp paylaştığı hazır koddur: grafik için <code>matplotlib</code>, tablo okumak için <code>pandas</code>. Ajan kurulum istediğinde komut <code>pip install pandas</code> gibi görünür. Tanımadığın bir paketi kurmadan önce adını kontrol et; benzer isimli sahte paketler vardır.</p>
+<p><b>API</b>, bir programın başka bir servise istek gönderdiği kapıdır; <b>API key</b> o kapının şifresidir ve kullanımı senin hesabına yazılır. Key’i asla koda yazıp GitHub’a gönderme.</p>
+
+<h2>4. Kodlama ajanları</h2>
+<p>Üçü de aynı ajan döngüsünü kullanır; farkları nerede çalıştıkları ve hangi modeli kullandıklarıdır. Bu araçlar hızlı değişir, güncel özellikler için kendi sayfalarına bak.</p>
+<table><tr><th></th><th>Claude Code</th><th>Codex</th><th>Antigravity</th></tr>
+<tr><td><b>Şirket · model</b></td><td>Anthropic · Claude</td><td>OpenAI · GPT</td><td>Google · Gemini</td></tr>
+<tr><td><b>Nerede çalışır</b></td><td>Terminal, masaüstü, web, VS Code</td><td>Terminal, bulut, VS Code</td><td>Kendi editörü (VS Code tabanlı)</td></tr>
+<tr><td><b>Kural dosyası</b></td><td><code>CLAUDE.md</code></td><td><code>AGENTS.md</code></td><td>Proje kuralları ayarı</td></tr>
+<tr><td><b>Öne çıkan</b></td><td>Skill, MCP, hook, izin modları</td><td>Bulutta paralel görev, sonucu PR olarak sunma</td><td>Çoklu ajan yönetimi, tarayıcıda test</td></tr></table>
+<h3>Ajana iş verirken</h3>
+<ol><li><b>Hedefi net söyle:</b> “Uçuş verisi CSV’sinden irtifa-zaman grafiği çizen bir script yaz.”</li>
+<li><b>Önce plan iste:</b> büyük işlerde planı oku, onayla, sonra uygulat.</li>
+<li><b>Doğrulama yolunu ver:</b> “Bitince örnek veriyle çalıştır, grafiği göster.”</li>
+<li><b>Değişikliği oku:</b> commit’lemeden önce ajanın ne yaptığına bak (R-03, Bölüm 7).</li></ol>
+
+<div style="page-break-inside:avoid"><h2>5. Altın kurallar</h2>
+<div class="kurallar">
+<div class="kural"><div class="kno">1</div><div><b>Doğrula</b><br>Sayı, formül ve kaynakları kontrol et.</div></div>
+<div class="kural"><div class="kno">2</div><div><b>Gizli bilgi yok</b><br>Şifre, token, API key ve kişisel veriler sohbete yazılmaz, depoya konmaz.</div></div>
+<div class="kural"><div class="kno">3</div><div><b>Ajanı izle</b><br>Komutu çalıştırmadan, PR’ı birleştirmeden ne yaptığını anla.</div></div>
+<div class="kural"><div class="kno">4</div><div><b>Öğrenmek için kullan</b><br>Anlamadığını kendi işin gibi teslim etme.</div></div>
+<div class="kural"><div class="kno">5</div><div><b>Bağlamı yönet</b><br>Yeni konuya yeni sohbet.</div></div>
+<div class="kural"><div class="kno">6</div><div><b>Sorumluluk sende</b><br>Teslim ettiğin her satır senin.</div></div>
+</div>
+
+</div><h2>6. Sözlük</h2>
+<table><tr><th style="width:22%">Terim</th><th>Anlamı</th></tr>
+<tr><td><b>Ajan</b></td><td>Araç kullanarak hedefe ulaşana kadar çalışan yapay zekâ.</td></tr>
+<tr><td><b>API / API key</b></td><td>Programların başka bir servise istek gönderdiği kapı / o kapının şifresi. Key’in kullanımı senin hesabına yazılır, asla paylaşma.</td></tr>
+<tr><td><b>CLI / GUI</b></td><td>Yazarak (terminal) / tıklayarak kullanılan arayüz.</td></tr>
+<tr><td><b>Context window</b></td><td>Modelin bir seferde okuyabildiği en fazla token.</td></tr>
+<tr><td><b>Efor</b></td><td>Modelin cevaptan önce ne kadar düşüneceği.</td></tr>
+<tr><td><b>Halüsinasyon</b></td><td>Yanlış bilgiyi emin şekilde üretme.</td></tr>
+<tr><td><b>Harness</b></td><td>Modeli saran ve ona araç veren program (Claude Code, Codex…).</td></tr>
+<tr><td><b>Hook</b></td><td>Belli bir olayda her seferinde otomatik çalışan komut.</td></tr>
+<tr><td><b>IDE</b></td><td>Kod yazmak için gelişmiş editör (VS Code, Antigravity).</td></tr>
+<tr><td><b>Kütüphane</b></td><td>Başkalarının yazdığı hazır kod paketi (ör. <code>pandas</code>); <code>pip install</code> ile kurulur.</td></tr>
+<tr><td><b>LLM</b></td><td>Büyük dil modeli.</td></tr>
+<tr><td><b>MCP</b></td><td>Yapay zekâyı dış servislere bağlayan standart.</td></tr>
+<tr><td><b>Memory</b></td><td>Sohbetler arası kalıcı hafıza.</td></tr>
+<tr><td><b>Multimodal</b></td><td>Metin dışında görsel ve PDF de okuyabilme.</td></tr>
+<tr><td><b>Plugin</b></td><td>Skill, MCP, hook ve komutların tek pakette toplanmış hâli.</td></tr>
+<tr><td><b>Prompt</b></td><td>Modele verilen talimat.</td></tr>
+<tr><td><b>Script</b></td><td>Belirli bir işi yapan küçük program; ajanlar işleri sık sık script yazarak yapar.</td></tr>
+<tr><td><b>Skill</b></td><td>Gerektiğinde açılan talimat ve script paketi.</td></tr>
+<tr><td><b>Subagent</b></td><td>Ana ajanın iş devrettiği, kendi context window’u olan yardımcı ajan.</td></tr>
+<tr><td><b>Token</b></td><td>Modelin okuduğu metin parçası.</td></tr></table>
+</body></html>
