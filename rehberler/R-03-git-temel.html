@@ -21,6 +21,7 @@ ul li{margin-bottom:2px}.pb{page-break-before:always}</style></head><body>
 <div class="etiket">REHBER R-03</div><h1>Git Temel Kullanım</h1>
 <div class="alan"><span>Seviye</span><span>:</span><span>Başlangıç</span><span>Süre</span><span>:</span><span>~60 dk (anlatım + uygulama)</span><span>Gerekenler</span><span>:</span><span>Bilgisayar, telefon (2FA için), e-posta</span></div><div class="gri"></div>
 <p>Hiç kod yazmadan başlıyoruz: önce kavramlar, sonra GitHub’ın web sitesi, ardından GitHub Desktop ve VS Code. Komut satırı en sonda, merak edenler için.</p>
+<div class="not"><b>Videoyla öğrenmek istersen:</b> bu rehberdeki konuları adım adım anlatan bir oynatma listesi var. Rehberi okumadan önce ya da takıldığın yerde izleyebilirsin.<br><a href="https://www.youtube.com/playlist?list=PLzSh86O3aPRg3eR9IJqVWSVqKIIwkCuFo">https://www.youtube.com/playlist?list=PLzSh86O3aPRg3eR9IJqVWSVqKIIwkCuFo</a></div>
 <style>
 svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break-inside:avoid}
 .adim{counter-reset:a;list-style:none;padding-left:0}.adim li{counter-increment:a;margin:4px 0 4px 26px;position:relative}
@@ -51,7 +52,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <text x="310" y="120" fill="#555">Her nokta bir kayıt (commit). Tek dosya, eksiksiz geçmiş; istediğin noktaya dönebilirsin.</text></g></svg></div>
 
 <h2>2. Neden Git?</h2>
-<p>Birçok versiyon kontrol sistemi var; <b>Git</b> bugün dünyada en yaygın olanıdır. Linux’un geliştiricisi Linus Torvalds tarafından 2005’te yazıldı.</p>
+<p>Birçok versiyon kontrol sistemi var; <b>Git</b> bugün dünyada en yaygın olanıdır.</p>
 <ul><li><b>Dağıtık:</b> her ekip üyesinin bilgisayarında projenin tam kopyası ve tüm geçmişi bulunur. İnternet olmadan da çalışılır.</li>
 <li><b>Hızlı ve ücretsiz:</b> açık kaynak, her işletim sisteminde çalışır.</li>
 <li><b>Branch (dal) kolaylığı:</b> herkes kendi işini ayrı bir dalda yapar, ana proje bozulmaz.</li>
@@ -270,36 +271,21 @@ git commit -m "feat: apogee hesabı eklendi"
 git push -u origin adsoyad-apogee-hesabi</pre>
 <p>İlk <code>clone</code> veya <code>push</code>’ta tarayıcı açılır ve GitHub hesabınla giriş yaparsın; Git bunu hatırlar. Push ettikten sonra GitHub sayfasında <b>Compare &amp; pull request</b> butonu çıkar: tıkla, ne yaptığını yaz, PR’ı aç. İnceleme ve onaydan sonra değişikliğin ana dala (<code>main</code>) katılır.</p>
 
-<h2 class="pb">Uygulama: Roket defterim (≈30 dk)</h2>
-<p>Kendine küçük bir “roket defteri” deposu kuracaksın: seni tanıtan bir sayfa, bir fotoğraf ve basit bir ölçüm tablosu. Sonunda GitHub’da gösterebileceğin, geçmişi kayıtlı ilk projen olacak.</p>
+<h2 class="pb">Uygulama: İlk deponu aç</h2>
+<p>Küçük bir depo açıp içine bir metin dosyası koyacak, bilgisayarına indirip değiştirecek ve geri göndereceksin.</p>
 <h3>Hazırlık</h3>
 <ol class="adim"><li>GitHub hesabını aç, 2FA’yı etkinleştir, kurtarma kodlarını kaydet.</li></ol>
-<h3>Tarayıcıda: tanıtım sayfası</h3>
-<ol class="adim" style="counter-reset:a 1"><li><code>roket-defterim</code> adında, <b>Add a README file</b> işaretli yeni bir depo oluştur.</li>
-<li>README’yi kalemle düzenle ve aşağıdaki şablonu kendine göre doldur. Sağdaki <b>Preview</b> sekmesinde nasıl göründüğüne bak, sonra <b>Commit changes…</b> (mesaj: <code>docs: kendimi tanıttım</code>).
-<pre># Roket Defterim
-Merhaba, ben **Ad Soyad**. KOUSpace’te ... ekibindeyim.
-
-## İlgi alanlarım
-- ...
-- ...
-
-## Bu dönem öğrenmek istediğim bir şey
-...</pre></li>
-<li><b>Add file → Upload files</b> ile bir roket (veya takım) fotoğrafı yükle, adı <code>roket.jpg</code> olsun ve commit et. README’nin sonuna <code>![Roketim](roket.jpg)</code> satırını ekleyip tekrar commit et: fotoğraf sayfada görünür.</li></ol>
-<h3>GitHub Desktop ile: ölçüm tablosu</h3>
-<ol class="adim" style="counter-reset:a 4"><li>GitHub Desktop’u kur, giriş yap, <code>roket-defterim</code>’i clone’la.</li>
-<li>Bilgisayarındaki depo klasöründe <code>olcumler.csv</code> adında bir dosya oluştur (Not Defteri yeterli) ve içine şunu yaz:
-<pre>parca,uzunluk_mm,kutle_g
-burun konisi,180,95
-govde,600,240</pre>
-Desktop’ta değişikliği gör, <code>feat: ölçüm tablosu eklendi</code> mesajıyla commit et, <b>Push origin</b>.</li>
-<li>GitHub’da <code>olcumler.csv</code>’ye tıkla: GitHub onu tablo olarak gösterir.</li>
-<li>Desktop’ta gövde kütlesini <code>255</code> yap, commit + push. Sonra GitHub’da dosyanın <b>History</b>’sine gir ve eski değerin kırmızı, yenisinin yeşil gösterildiğini gör. Versiyon kontrolü tam olarak bu.</li>
-<li><b>İstemeden değişiklik:</b> <code>olcumler.csv</code>’de bir değeri bozacak şekilde değiştir ve kaydet. Desktop’ta değişikliği gör ama commit <b>etme</b>: dosyaya sağ tıkla → <b>Discard changes…</b> Dosyanın eski hâline döndüğünü kontrol et.</li></ol>
-<h3>Yapay zekâ</h3>
-<ol class="adim" style="counter-reset:a 9"><li>Depoyu Bölüm 9’daki yollardan biriyle bir asistana bağla ve sor: “README’mi daha düzgün hale getir” veya “olcumler.csv’deki toplam kütle ne?”. Önerisini beğenirsen README’ye kendin uygula ve commit et.</li></ol>
-<p><b>Bitti mi?</b> <code>roket-defterim</code> sayfanda README’in fotoğrafla birlikte görünüyor, <code>olcumler.csv</code> tablo olarak açılıyor ve <b>commits</b> listesinde en az 5 kayıt varsa evet.</p>
+<h3>Tarayıcıda: depoyu aç</h3>
+<ol class="adim" style="counter-reset:a 1"><li><b>Kendi kişisel hesabında</b> <code>git-deneme</code> adında yeni bir depo oluştur (<b>Add a README file</b> işaretli). Takımın organizasyonunda değil: sağ üstte <b>+ → New repository</b>, <b>Owner</b> kısmında kendi kullanıcı adın seçili olsun.</li>
+<li><b>Add file → Create new file</b> ile <code>ad-soyad.txt</code> adında bir dosya oluştur. İçine adını ve soyadını yaz, <b>Commit changes…</b></li></ol>
+<h3>GitHub Desktop ile: indir, değiştir, gönder</h3>
+<ol class="adim" style="counter-reset:a 3"><li>GitHub Desktop’u kur, giriş yap, <code>git-deneme</code>’yi <b>clone</b>’la. Depo bilgisayarına inmiş oldu.</li>
+<li>Bilgisayarındaki depo klasöründe <code>ad-soyad.txt</code>’yi Not Defteri ile aç, altına bir satır ekle (ör. hangi ekipte olduğun) ve kaydet.</li>
+<li>Desktop’ta değişikliği gör, bir mesaj yazıp <b>Commit</b>, sonra <b>Push origin</b>.</li>
+<li>GitHub’da dosyanın <b>History</b>’sine gir: eklediğin satır yeşil görünür. Versiyon kontrolü tam olarak bu.</li>
+<li>Dosyada bir şeyi bozacak şekilde değiştir ve kaydet. Desktop’ta değişikliği gör ama commit <b>etme</b>: dosyaya sağ tıkla → <b>Discard changes…</b> Dosyanın eski hâline döndüğünü kontrol et.</li>
+<li>Şimdi doğru bir değişiklik yap: dosyaya bir satır daha ekle (ör. bu dönem öğrenmek istediğin bir şey), kaydet. Commit et ve tekrar <b>Push origin</b>. GitHub’da dosyanın son hâline ve <b>History</b>’sine bak: bozduğun ve geri aldığın değişiklik orada yok, sadece commit ettiklerin var.</li></ol>
+<p><b>Bitti mi?</b> GitHub’da <code>git-deneme</code> deposunda <code>ad-soyad.txt</code> son hâliyle duruyorsa ve <b>commits</b> listesinde en az 4 kayıt varsa evet.</p>
 <h2>Sık karşılaşılan sorunlar</h2>
 <table><tr><th>Sorun</th><th>Çözüm</th></tr>
 <tr><td>“Commit changes” butonu yok / düzenleyemiyorum</td><td>Başkasının deposundasın ve yazma iznin yok. Kendi deponda dene ya da sahibinden seni eklemesini iste.</td></tr>
