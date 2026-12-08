@@ -51,12 +51,13 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <text x="460" y="75">Can</text><text x="460" y="90" fill="#555">Sonuç bölümü yazıldı</text>
 <text x="310" y="120" fill="#555">Her nokta bir kayıt (commit). Tek dosya, eksiksiz geçmiş; istediğin noktaya dönebilirsin.</text></g></svg></div>
 
-<h2>2. Neden Git?</h2>
+<div style="page-break-inside:avoid"><h2>2. Neden Git?</h2>
 <p>Birçok versiyon kontrol sistemi var; <b>Git</b> bugün dünyada en yaygın olanıdır.</p>
 <ul><li><b>Dağıtık:</b> her ekip üyesinin bilgisayarında projenin tam kopyası ve tüm geçmişi bulunur. İnternet olmadan da çalışılır.</li>
 <li><b>Hızlı ve ücretsiz:</b> açık kaynak, her işletim sisteminde çalışır.</li>
 <li><b>Branch (dal) kolaylığı:</b> herkes kendi işini ayrı bir dalda yapar, ana proje bozulmaz.</li>
 <li><b>Standart:</b> şirketler, üniversiteler ve roket takımlarının neredeyse tamamı Git kullanır. Öğrendiğin şey her yerde işine yarar.</li></ul>
+</div>
 <p>Git en iyi <b>metin tabanlı</b> dosyalarla çalışır: Python ve Arduino kodları, Markdown dokümanlar, CSV veriler, ayar dosyaları.</p>
 
 <h2>3. Git’in temel kavramları</h2>
@@ -77,11 +78,11 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <p>Bilgisayarın ile GitHub arasında da şu işlemler vardır:</p><div class="merkez"><svg viewBox="0 0 620 150" font-family="Calibri,sans-serif" font-size="12">
 <defs><marker id="c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#000"/></marker></defs>
 <g fill="#f6f2ef" stroke="#8A4427" stroke-width="1.5"><rect x="10" y="45" width="130" height="50" rx="6"/><rect x="180" y="45" width="130" height="50" rx="6"/><rect x="350" y="45" width="130" height="50" rx="6"/></g>
-<rect x="500" y="45" width="110" height="50" rx="6" fill="#8A4427"/>
-<g text-anchor="middle"><text x="75" y="75" font-weight="bold">Çalışma klasörü</text><text x="245" y="75" font-weight="bold">Hazırlık</text><text x="415" y="75" font-weight="bold">Yerel geçmiş</text><text x="555" y="75" font-weight="bold" fill="#fff">GitHub</text></g>
-<g stroke="#000"><line x1="142" y1="60" x2="176" y2="60" marker-end="url(#c)"/><line x1="312" y1="60" x2="346" y2="60" marker-end="url(#c)"/><line x1="482" y1="60" x2="496" y2="60" marker-end="url(#c)"/>
-<path d="M555,98 V128 H75 V100" fill="none" marker-end="url(#c)"/><path d="M555,42 V14 H75 V40" fill="none" marker-end="url(#c)"/></g>
-<g font-family="Consolas" font-size="11" text-anchor="middle"><text x="160" y="40">add</text><text x="329" y="40">commit</text><text x="490" y="40">push</text>
+<rect x="520" y="45" width="95" height="50" rx="6" fill="#8A4427"/>
+<g text-anchor="middle"><text x="75" y="75" font-weight="bold">Çalışma klasörü</text><text x="245" y="75" font-weight="bold">Hazırlık</text><text x="415" y="75" font-weight="bold">Yerel geçmiş</text><text x="567" y="75" font-weight="bold" fill="#fff">GitHub</text></g>
+<g stroke="#000"><line x1="142" y1="70" x2="176" y2="70" marker-end="url(#c)"/><line x1="312" y1="70" x2="346" y2="70" marker-end="url(#c)"/><line x1="482" y1="70" x2="516" y2="70" marker-end="url(#c)"/>
+<path d="M567,98 V128 H75 V100" fill="none" marker-end="url(#c)"/><path d="M567,42 V14 H75 V40" fill="none" marker-end="url(#c)"/></g>
+<g font-family="Consolas" font-size="11" text-anchor="middle"><text x="160" y="64">add</text><text x="329" y="64">commit</text><text x="500" y="64">push</text>
 <text x="315" y="143">pull (başkalarının değişikliklerini al)</text><text x="315" y="10">clone (ilk kez indir)</text></g></svg></div>
 <table><tr><th>Kelime</th><th>Anlamı</th></tr>
 <tr><td><b>Clone</b></td><td>GitHub’daki repoyu ilk kez bilgisayarına indirmek.</td></tr>
