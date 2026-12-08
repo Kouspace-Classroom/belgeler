@@ -62,7 +62,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <h2>3. Git’in temel kavramları</h2>
 <p>Komut yazmana gerek yok; önce kelimeleri tanıyalım. Bunları GitHub sitesinde, GitHub Desktop’ta ve VS Code’da hep aynı adlarla göreceksin.</p>
 <table><tr><th>Kavram</th><th>Anlamı</th></tr>
-<tr><td><b>Repo (depo)</b></td><td>Git’in takip ettiği proje klasörü (içinde gizli <code>.git</code> klasörü vardır).</td></tr>
+<tr><td><b>Repo (repo)</b></td><td>Git’in takip ettiği proje klasörü (içinde gizli <code>.git</code> klasörü vardır).</td></tr>
 <tr><td><b>Commit</b></td><td>Projenin o anki fotoğrafı + açıklama mesajı.</td></tr>
 <tr><td><b>Branch (dal)</b></td><td>Ana projeyi bozmadan ayrı çalıştığın kol. Ana dalın adı genelde <code>main</code>.</td></tr></table>
 
@@ -84,7 +84,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <g font-family="Consolas" font-size="11" text-anchor="middle"><text x="160" y="40">add</text><text x="329" y="40">commit</text><text x="490" y="40">push</text>
 <text x="315" y="143">pull (başkalarının değişikliklerini al)</text><text x="315" y="10">clone (ilk kez indir)</text></g></svg></div>
 <table><tr><th>Kelime</th><th>Anlamı</th></tr>
-<tr><td><b>Clone</b></td><td>GitHub’daki depoyu ilk kez bilgisayarına indirmek.</td></tr>
+<tr><td><b>Clone</b></td><td>GitHub’daki repoyu ilk kez bilgisayarına indirmek.</td></tr>
 <tr><td><b>Pull</b></td><td>Başkalarının yaptığı değişiklikleri almak (çalışmaya başlamadan önce).</td></tr>
 <tr><td><b>Commit</b></td><td>Yaptığın değişikliği açıklamasıyla birlikte kaydetmek.</td></tr>
 <tr><td><b>Push</b></td><td>Kayıtlarını GitHub’a göndermek.</td></tr>
@@ -102,13 +102,13 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <text x="240" y="20" text-anchor="middle" font-weight="bold" fill="#8A4427">senin dalın: adsoyad-kutle-duzeltme</text>
 <g text-anchor="middle" font-size="10.5"><text x="140" y="128">1. dal açılır</text><text x="280" y="70">2. sen burada commit atarsın</text><text x="300" y="128" fill="#555">başkaları main’de devam eder</text><text x="470" y="128" fill="#8A4427" font-weight="bold">3. PR ile main’e katılır</text></g></svg></div></div>
 <h2>4. GitHub nedir, neden kullanıyoruz?</h2>
-<p>Git bilgisayarındaki geçmişi tutar. Ama ekip arkadaşların o geçmişe nasıl ulaşacak? <b>GitHub</b>, Git depolarını internette saklayan ve ekip çalışmasını kolaylaştıran bir sitedir. <b>Git bir araç, GitHub bir hizmettir.</b></p>
+<p>Git bilgisayarındaki geçmişi tutar. Ama ekip arkadaşların o geçmişe nasıl ulaşacak? <b>GitHub</b>, Git repolarını internette saklayan ve ekip çalışmasını kolaylaştıran bir sitedir. <b>Git bir araç, GitHub bir hizmettir.</b></p>
 <div class="merkez"><svg viewBox="0 0 620 195" font-family="Calibri,sans-serif" font-size="12">
 <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#8A4427"/></marker>
 <marker id="g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#555"/></marker></defs>
 <rect x="20" y="8" width="580" height="52" rx="8" fill="#8A4427"/>
 <text x="310" y="31" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">GitHub</text>
-<text x="310" y="49" text-anchor="middle" fill="#fff" font-size="10.5">takımın ortak deposu: herkes buraya gönderir (push), buradan alır (pull)</text>
+<text x="310" y="49" text-anchor="middle" fill="#fff" font-size="10.5">takımın ortak reposu: herkes buraya gönderir (push), buradan alır (pull)</text>
 <rect x="20" y="140" width="140" height="44" rx="6" fill="#f6f2ef" stroke="#999"/>
 <text x="90" y="160" text-anchor="middle" font-weight="bold">Ayşe’nin PC’si</text><text x="90" y="175" text-anchor="middle" fill="#555" font-size="10.5">tam kopya</text>
 <line x1="76" y1="138" x2="76" y2="64" stroke="#8A4427" stroke-width="1.6" marker-end="url(#b)"/>
@@ -127,11 +127,105 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <text x="550" y="105" font-family="Consolas" font-size="10.5" fill="#555">pull</text></svg></div>
 <p><b>GitHub’ın sağladığı kolaylıklar:</b></p>
 <ul><li><b>Yedek:</b> bilgisayarın bozulsa bile proje GitHub’da güvende.</li>
-<li><b>Ortak çalışma:</b> herkes aynı depoya değişiklik gönderir (push), diğerlerinin değişikliklerini alır (pull).</li>
+<li><b>Ortak çalışma:</b> herkes aynı repoya değişiklik gönderir (push), diğerlerinin değişikliklerini alır (pull).</li>
 <li><b>Pull Request (PR):</b> yaptığın değişikliği ana projeye katmadan önce ekibe incelettiğin istek. Hatalar birleşmeden yakalanır.</li>
 <li><b>Web arayüzü:</b> dosyaları, geçmişi ve farkları tarayıcıdan görürsün; küçük düzenlemeleri doğrudan sitede yapabilirsin.</li>
 <li><b>Issues ve Projects:</b> görev takibi, hata bildirimi, yapılacaklar listesi.</li></ul>
-
+<h3>Organizasyon nedir?</h3>
+<p>GitHub’da repoların iki tür sahibi olabilir: bir <b>kişi</b> ya da bir <b>organizasyon</b>. Organizasyon, birden çok kişinin ortak çalıştığı bir hesaptır. Şirketler, açık kaynak projeleri ve takımlar böyle çalışır. Kendine ait bir şifresi yoktur; içine kişisel hesaplar üye olarak eklenir ve herkes kendi hesabıyla girer.</p>
+<p style="text-align:left">Adresler de buna göre oluşur: <code>github.com/kullanici-adi/repo</code> kişinin reposu, <code>github.com/organizasyon-adi/repo</code> organizasyonun reposudur. Takımın kartları, kodları ve tasarımları organizasyonun repolarında durur, kimsenin kişisel hesabında değil. Biri takımdan ayrıldığında erişimi kapatılır; yaptığı commit’ler ve dosyalar repoda kalır.</p>
+<div class="merkez"><svg viewBox="0 0 640 330" width="640" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="10" y="10" width="460" height="300" rx="10" fill="#fbf7f4" stroke="#8A4427" stroke-width="1.2"/>
+<text x="240" y="32" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="13" fill="#8A4427" font-weight="bold">Organizasyon: KOUSpace</text>
+<text x="240" y="48" text-anchor="middle" font-family="Consolas,monospace" font-size="9.5" fill="#777">(github.com/organizasyon-adi)</text>
+<rect x="25" y="62" width="130" height="78" rx="6" fill="#ffffff" stroke="#999" stroke-width="1.2"/>
+<text x="90" y="80" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10.5" fill="#000" font-weight="bold">Team: Donanım</text>
+<circle cx="60" cy="104" r="10" fill="#8A4427"/>
+<text x="60" y="108" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">A</text>
+<text x="60" y="130" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#333">Ayşe</text>
+<circle cx="120" cy="104" r="10" fill="#8A4427"/>
+<text x="120" y="108" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">M</text>
+<text x="120" y="130" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#333">Mehmet</text>
+<rect x="175" y="62" width="130" height="78" rx="6" fill="#ffffff" stroke="#999" stroke-width="1.2"/>
+<text x="240" y="80" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10.5" fill="#000" font-weight="bold">Team: Yazılım</text>
+<circle cx="210" cy="104" r="10" fill="#8A4427"/>
+<text x="210" y="108" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">C</text>
+<text x="210" y="130" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#333">Can</text>
+<circle cx="270" cy="104" r="10" fill="#8A4427"/>
+<text x="270" y="108" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">E</text>
+<text x="270" y="130" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#333">Elif</text>
+<rect x="325" y="62" width="130" height="78" rx="6" fill="#ffffff" stroke="#999" stroke-width="1.2"/>
+<text x="390" y="80" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10.5" fill="#000" font-weight="bold">Team: Mekanik</text>
+<circle cx="360" cy="104" r="10" fill="#8A4427"/>
+<text x="360" y="108" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">Z</text>
+<text x="360" y="130" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#333">Zeynep</text>
+<circle cx="420" cy="104" r="10" fill="#8A4427"/>
+<text x="420" y="108" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">A</text>
+<text x="420" y="130" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#333">Ali</text>
+<rect x="25" y="215" width="130" height="50" rx="6" fill="#ffffff" stroke="#8A4427" stroke-width="1.2"/>
+<text x="90" y="236" text-anchor="middle" font-family="Consolas,monospace" font-size="10.5" fill="#000" font-weight="bold">📁 ucus-karti</text>
+<text x="90" y="254" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#777">Private</text>
+<rect x="175" y="215" width="130" height="50" rx="6" fill="#ffffff" stroke="#8A4427" stroke-width="1.2"/>
+<text x="240" y="236" text-anchor="middle" font-family="Consolas,monospace" font-size="10.5" fill="#000" font-weight="bold">📁 ucus-yazilimi</text>
+<text x="240" y="254" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#777">Private</text>
+<rect x="325" y="215" width="130" height="50" rx="6" fill="#ffffff" stroke="#8A4427" stroke-width="1.2"/>
+<text x="390" y="236" text-anchor="middle" font-family="Consolas,monospace" font-size="10.5" fill="#000" font-weight="bold">📁 roket-modeli</text>
+<text x="390" y="254" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#777">Private</text>
+<line x1="90" y1="140" x2="90" y2="213" stroke="#555" stroke-width="1.3" marker-end="url(#ok)"/>
+<text x="96" y="180" text-anchor="start" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#8A4427" font-weight="bold">Write</text>
+<line x1="240" y1="140" x2="240" y2="213" stroke="#555" stroke-width="1.3" marker-end="url(#ok)"/>
+<text x="246" y="180" text-anchor="start" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#8A4427" font-weight="bold">Write</text>
+<line x1="390" y1="140" x2="390" y2="213" stroke="#555" stroke-width="1.3" marker-end="url(#ok)"/>
+<text x="396" y="180" text-anchor="start" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#8A4427" font-weight="bold">Write</text>
+<line x1="120" y1="140" x2="215" y2="213" stroke="#999" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#ok)"/>
+<text x="150" y="198" text-anchor="start" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#777">Read</text>
+<text x="240" y="292" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#555">Owner (yönetici): üyeleri ve yetkileri ayarlar</text>
+<rect x="490" y="62" width="140" height="150" rx="10" fill="#ffffff" stroke="#999" stroke-width="1.2"/>
+<text x="560" y="82" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="11" fill="#000" font-weight="bold">Kişisel hesap</text>
+<text x="560" y="96" text-anchor="middle" font-family="Consolas,monospace" font-size="9" fill="#777">(github.com/ayse)</text>
+<circle cx="560" cy="120" r="10" fill="#8A4427"/>
+<text x="560" y="124" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="10" fill="#fff" font-weight="bold">A</text>
+<rect x="505" y="145" width="110" height="44" rx="6" fill="#ffffff" stroke="#8A4427" stroke-width="1.2"/>
+<text x="560" y="164" text-anchor="middle" font-family="Consolas,monospace" font-size="10" fill="#000" font-weight="bold">📁 git-deneme</text>
+<text x="560" y="180" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9" fill="#777">sadece Ayşe’nin</text>
+<line x1="488" y1="110" x2="132" y2="104" stroke="#bbb" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="560" y="236" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#555">Aynı kişi: kendi hesabıyla</text>
+<text x="560" y="250" text-anchor="middle" font-family="Calibri,Carlito,sans-serif" font-size="9.5" fill="#555">organizasyona üye olur</text>
+</svg><div style="font-size:9.5pt;color:#555">Takım işleri organizasyonun repolarında; kişinin denemeleri kendi hesabında. Team’ler repolara topluca yetki alır.</div></div>
+<h3>Kişisel hesap mı, organizasyon mu?</h3>
+<p>GitHub hesabın sadece takım için değil, senin için de. Kişisel hesabındaki repolar tamamen senindir: takımdan ayrılsan da, mezun olsan da seninle kalır.</p>
+<table><tr><th style="width:18%"></th><th style="width:41%">Kişisel hesap</th><th>Organizasyon</th></tr>
+<tr><td><b>Kimin?</b></td><td>Senin</td><td>Takımın</td></tr>
+<tr><td><b>Ne konur?</b></td><td>Kendi projelerin, denemelerin, ders ödevlerin, öğrendiğin şeyler</td><td>Takımın kartları, uçuş yazılımı, tasarımlar</td></tr>
+<tr><td><b>Kim erişir?</b></td><td>Sen; istersen davet ettiğin kişiler</td><td>Yetki verilen üyeler ve team’ler</td></tr>
+<tr><td><b>Ayrılınca?</b></td><td>Seninle kalır</td><td>Organizasyonda kalır, erişimin kapanır</td></tr></table>
+<p><b>Kişisel hesabını ne için kullanabilirsin?</b></p>
+<ul><li><b>Kendi projelerin:</b> evde yaptığın bir Arduino projesi, ders ödevi, bir script. Private repolar ücretsiz; istersen kimse görmez.</li>
+<li><b>Portfolyo:</b> public repoların ve commit geçmişin profilinde görünür. Staj ve iş başvurularında GitHub profili CV’nin bir parçası gibi okunur; düzenli bir profil fark yaratır.</li>
+<li><b>Öğrenmek ve denemek:</b> takım reposunda bir şeyi bozmaktan korkuyorsan önce kendi hesabında bir repo açıp dene. Bu rehberin sonundaki uygulama da böyle.</li>
+<li><b>Arkadaşlarla küçük işler:</b> kendi repona <b>Settings → Collaborators</b>’tan başkalarını ekleyebilirsin. Organizasyon açmaya gerek yok.</li></ul>
+<div class="not">Kişisel hesabında başlayan bir proje takımın işi hâline gelirse repoyu organizasyona taşıyabilirsin (<b>Settings → Transfer ownership</b>). Geçmişi ve commit’leri olduğu gibi kalır. Tersine, takımın dosyalarını kendi hesabına kopyalama: takımın işi organizasyonda kalır.</div>
+<h3>Organizasyonda kim ne yapabilir?</h3>
+<p>Organizasyondaki herkesin bir <b>rolü</b> vardır:</p>
+<table><tr><th>Rol</th><th>Ne demek</th></tr>
+<tr><td><b>Owner</b></td><td>Yönetici. Üye ekler/çıkarır, repo açar/siler, yetkileri ayarlar. Takımda birkaç kişidir.</td></tr>
+<tr><td><b>Member</b></td><td>Organizasyonun üyesi. Kendisine yetki verilen repolarda çalışır.</td></tr>
+<tr><td><b>Outside collaborator</b></td><td>Üye değil; sadece davet edildiği belirli repolara erişir.</td></tr></table>
+<p>Üyeler <b>Team</b>’lere ayrılabilir (ör. donanım, yazılım, mekanik). Bir repoya tek tek kişi yerine bütün team’e yetki verilir. Her repoda yetki seviyesi ayrıca ayarlanır:</p>
+<table><tr><th>Yetki</th><th>Neler yapabilir</th></tr>
+<tr><td><b>Read</b></td><td>Repoyu görür, indirir (clone), issue açar.</td></tr>
+<tr><td><b>Triage</b></td><td>Read + issue ve PR’ları düzenler, etiketler.</td></tr>
+<tr><td><b>Write</b></td><td>Branch açar, push eder, PR açar ve birleştirebilir.</td></tr>
+<tr><td><b>Maintain</b></td><td>Write + reponun ayarlarının bir kısmını yönetir.</td></tr>
+<tr><td><b>Admin</b></td><td>Reponun bütün ayarları, silme dahil.</td></tr></table>
+<p>Repolar <b>Public</b> (herkes görür) ya da <b>Private</b> (sadece yetkisi olanlar görür) olabilir. Takımın repolarının çoğu private’tır; yetkin olmayan private bir repo sana hiç görünmez, adresini açsan bile “404” alırsın. Bir repoyu göremiyorsan yöneticiye yaz.</p>
+<h3>Organizasyonda nasıl çalışılır?</h3>
+<ul><li><b>Davet:</b> eklendiğinde e-postana ve <code>github.com/notifications</code>’a davet gelir. <b>Accept invitation</b>’a basmadan üye olmazsın. Davetin süresi 7 gündür; geçerse yenisini iste.</li>
+<li><b>Repoları bulmak:</b> <code>github.com/organizasyon-adi</code> sayfasındaki <b>Repositories</b> sekmesi. GitHub Desktop’ta <b>File → Clone repository</b> listesinde organizasyonun repoları da çıkar.</li>
+<li><b>Değişiklik göndermek:</b> takım repolarında <code>main</code> genelde korumalıdır; doğrudan push edemezsin. Kendi <b>branch</b>’ini açar, orada çalışır, sonra <b>Pull Request</b> ile birleştirilmesini istersin (ayrıntısı R-04’te).</li>
+<li><b>Yeni repo açarken:</b> <b>Owner</b> kısmı repoyu kimin adına açtığını belirler. Takım işi için organizasyonu, kendi denemelerin için kendi kullanıcı adını seç. Organizasyonda repo açma yetkin olmayabilir; o zaman yöneticiden iste.</li>
+<li><b>Üyeliğin görünürlüğü:</b> organizasyonun <b>People</b> sayfasında üyeliğin varsayılan olarak gizlidir. İstersen <b>Public</b> yap; profilinde takımın logosu görünür.</li></ul>
 <h2>5. GitHub hesabı açma ve iki adımlı doğrulama</h2>
 <h3>Hesap açma</h3>
 <ol class="adim"><li><b>github.com</b> adresine git, <b>Sign up</b>’a tıkla.</li>
@@ -140,7 +234,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <li>E-postana gelen doğrulama kodunu gir.</li>
 <li>Bir organizasyona (ör. takım) davet edildiğinde daveti e-postandan veya github.com bildirimlerinden kabul et.</li></ol><div class="not" style="display:flex;align-items:center;gap:14px;page-break-inside:avoid"><div style="width:26mm;flex:none"><svg width="18.6mm" height="18.6mm" version="1.1" viewBox="0 0 18.6 18.6" xmlns="http://www.w3.org/2000/svg"><path d="M0.6,0.6H1.2V1.2H0.6zM1.2,0.6H1.8V1.2H1.2zM1.8,0.6H2.4V1.2H1.8zM2.4,0.6H3V1.2H2.4zM3,0.6H3.6V1.2H3zM3.6,0.6H4.2V1.2H3.6zM4.2,0.6H4.8V1.2H4.2zM6.6,0.6H7.2V1.2H6.6zM7.8,0.6H8.4V1.2H7.8zM9,0.6H9.6V1.2H9zM10.8,0.6H11.4V1.2H10.8zM11.4,0.6H12V1.2H11.4zM12,0.6H12.6V1.2H12zM13.8,0.6H14.4V1.2H13.8zM14.4,0.6H15V1.2H14.4zM15,0.6H15.6V1.2H15zM15.6,0.6H16.2V1.2H15.6zM16.2,0.6H16.8V1.2H16.2zM16.8,0.6H17.4V1.2H16.8zM17.4,0.6H18V1.2H17.4zM0.6,1.2H1.2V1.8H0.6zM4.2,1.2H4.8V1.8H4.2zM5.4,1.2H6V1.8H5.4zM6.6,1.2H7.2V1.8H6.6zM7.2,1.2H7.8V1.8H7.2zM8.4,1.2H9V1.8H8.4zM10.8,1.2H11.4V1.8H10.8zM11.4,1.2H12V1.8H11.4zM12,1.2H12.6V1.8H12zM13.8,1.2H14.4V1.8H13.8zM17.4,1.2H18V1.8H17.4zM0.6,1.8H1.2V2.4H0.6zM1.8,1.8H2.4V2.4H1.8zM2.4,1.8H3V2.4H2.4zM3,1.8H3.6V2.4H3zM4.2,1.8H4.8V2.4H4.2zM6,1.8H6.6V2.4H6zM6.6,1.8H7.2V2.4H6.6zM7.8,1.8H8.4V2.4H7.8zM9.6,1.8H10.2V2.4H9.6zM12,1.8H12.6V2.4H12zM12.6,1.8H13.2V2.4H12.6zM13.8,1.8H14.4V2.4H13.8zM15,1.8H15.6V2.4H15zM15.6,1.8H16.2V2.4H15.6zM16.2,1.8H16.8V2.4H16.2zM17.4,1.8H18V2.4H17.4zM0.6,2.4H1.2V3H0.6zM1.8,2.4H2.4V3H1.8zM2.4,2.4H3V3H2.4zM3,2.4H3.6V3H3zM4.2,2.4H4.8V3H4.2zM6,2.4H6.6V3H6zM7.2,2.4H7.8V3H7.2zM7.8,2.4H8.4V3H7.8zM8.4,2.4H9V3H8.4zM11.4,2.4H12V3H11.4zM12,2.4H12.6V3H12zM12.6,2.4H13.2V3H12.6zM13.8,2.4H14.4V3H13.8zM15,2.4H15.6V3H15zM15.6,2.4H16.2V3H15.6zM16.2,2.4H16.8V3H16.2zM17.4,2.4H18V3H17.4zM0.6,3H1.2V3.6H0.6zM1.8,3H2.4V3.6H1.8zM2.4,3H3V3.6H2.4zM3,3H3.6V3.6H3zM4.2,3H4.8V3.6H4.2zM5.4,3H6V3.6H5.4zM8.4,3H9V3.6H8.4zM10.2,3H10.8V3.6H10.2zM11.4,3H12V3.6H11.4zM12,3H12.6V3.6H12zM12.6,3H13.2V3.6H12.6zM13.8,3H14.4V3.6H13.8zM15,3H15.6V3.6H15zM15.6,3H16.2V3.6H15.6zM16.2,3H16.8V3.6H16.2zM17.4,3H18V3.6H17.4zM0.6,3.6H1.2V4.2H0.6zM4.2,3.6H4.8V4.2H4.2zM6,3.6H6.6V4.2H6zM6.6,3.6H7.2V4.2H6.6zM7.2,3.6H7.8V4.2H7.2zM7.8,3.6H8.4V4.2H7.8zM9,3.6H9.6V4.2H9zM9.6,3.6H10.2V4.2H9.6zM10.8,3.6H11.4V4.2H10.8zM11.4,3.6H12V4.2H11.4zM12,3.6H12.6V4.2H12zM13.8,3.6H14.4V4.2H13.8zM17.4,3.6H18V4.2H17.4zM0.6,4.2H1.2V4.8H0.6zM1.2,4.2H1.8V4.8H1.2zM1.8,4.2H2.4V4.8H1.8zM2.4,4.2H3V4.8H2.4zM3,4.2H3.6V4.8H3zM3.6,4.2H4.2V4.8H3.6zM4.2,4.2H4.8V4.8H4.2zM5.4,4.2H6V4.8H5.4zM6.6,4.2H7.2V4.8H6.6zM7.8,4.2H8.4V4.8H7.8zM9,4.2H9.6V4.8H9zM10.2,4.2H10.8V4.8H10.2zM11.4,4.2H12V4.8H11.4zM12.6,4.2H13.2V4.8H12.6zM13.8,4.2H14.4V4.8H13.8zM14.4,4.2H15V4.8H14.4zM15,4.2H15.6V4.8H15zM15.6,4.2H16.2V4.8H15.6zM16.2,4.2H16.8V4.8H16.2zM16.8,4.2H17.4V4.8H16.8zM17.4,4.2H18V4.8H17.4zM6,4.8H6.6V5.4H6zM6.6,4.8H7.2V5.4H6.6zM9.6,4.8H10.2V5.4H9.6zM10.8,4.8H11.4V5.4H10.8zM12,4.8H12.6V5.4H12zM12.6,4.8H13.2V5.4H12.6zM0.6,5.4H1.2V6H0.6zM1.8,5.4H2.4V6H1.8zM3,5.4H3.6V6H3zM4.2,5.4H4.8V6H4.2zM6.6,5.4H7.2V6H6.6zM7.2,5.4H7.8V6H7.2zM7.8,5.4H8.4V6H7.8zM9.6,5.4H10.2V6H9.6zM10.8,5.4H11.4V6H10.8zM12,5.4H12.6V6H12zM12.6,5.4H13.2V6H12.6zM15,5.4H15.6V6H15zM16.8,5.4H17.4V6H16.8zM0.6,6H1.2V6.6H0.6zM2.4,6H3V6.6H2.4zM3,6H3.6V6.6H3zM3.6,6H4.2V6.6H3.6zM6,6H6.6V6.6H6zM7.2,6H7.8V6.6H7.2zM7.8,6H8.4V6.6H7.8zM8.4,6H9V6.6H8.4zM11.4,6H12V6.6H11.4zM12,6H12.6V6.6H12zM12.6,6H13.2V6.6H12.6zM13.8,6H14.4V6.6H13.8zM15.6,6H16.2V6.6H15.6zM17.4,6H18V6.6H17.4zM1.2,6.6H1.8V7.2H1.2zM3,6.6H3.6V7.2H3zM3.6,6.6H4.2V7.2H3.6zM4.2,6.6H4.8V7.2H4.2zM5.4,6.6H6V7.2H5.4zM7.8,6.6H8.4V7.2H7.8zM9,6.6H9.6V7.2H9zM11.4,6.6H12V7.2H11.4zM12.6,6.6H13.2V7.2H12.6zM13.8,6.6H14.4V7.2H13.8zM14.4,6.6H15V7.2H14.4zM15,6.6H15.6V7.2H15zM16.2,6.6H16.8V7.2H16.2zM16.8,6.6H17.4V7.2H16.8zM17.4,6.6H18V7.2H17.4zM0.6,7.2H1.2V7.8H0.6zM2.4,7.2H3V7.8H2.4zM3,7.2H3.6V7.8H3zM3.6,7.2H4.2V7.8H3.6zM5.4,7.2H6V7.8H5.4zM6,7.2H6.6V7.8H6zM6.6,7.2H7.2V7.8H6.6zM7.2,7.2H7.8V7.8H7.2zM8.4,7.2H9V7.8H8.4zM9,7.2H9.6V7.8H9zM9.6,7.2H10.2V7.8H9.6zM10.8,7.2H11.4V7.8H10.8zM11.4,7.2H12V7.8H11.4zM13.8,7.2H14.4V7.8H13.8zM15,7.2H15.6V7.8H15zM16.8,7.2H17.4V7.8H16.8zM0.6,7.8H1.2V8.4H0.6zM1.8,7.8H2.4V8.4H1.8zM2.4,7.8H3V8.4H2.4zM3,7.8H3.6V8.4H3zM3.6,7.8H4.2V8.4H3.6zM4.2,7.8H4.8V8.4H4.2zM5.4,7.8H6V8.4H5.4zM6.6,7.8H7.2V8.4H6.6zM7.2,7.8H7.8V8.4H7.2zM7.8,7.8H8.4V8.4H7.8zM9,7.8H9.6V8.4H9zM10.8,7.8H11.4V8.4H10.8zM13.8,7.8H14.4V8.4H13.8zM15.6,7.8H16.2V8.4H15.6zM16.8,7.8H17.4V8.4H16.8zM17.4,7.8H18V8.4H17.4zM1.8,8.4H2.4V9H1.8zM5.4,8.4H6V9H5.4zM6,8.4H6.6V9H6zM6.6,8.4H7.2V9H6.6zM7.2,8.4H7.8V9H7.2zM9,8.4H9.6V9H9zM9.6,8.4H10.2V9H9.6zM10.2,8.4H10.8V9H10.2zM12.6,8.4H13.2V9H12.6zM13.2,8.4H13.8V9H13.2zM13.8,8.4H14.4V9H13.8zM15.6,8.4H16.2V9H15.6zM17.4,8.4H18V9H17.4zM0.6,9H1.2V9.6H0.6zM1.2,9H1.8V9.6H1.2zM2.4,9H3V9.6H2.4zM3,9H3.6V9.6H3zM4.2,9H4.8V9.6H4.2zM4.8,9H5.4V9.6H4.8zM6,9H6.6V9.6H6zM7.8,9H8.4V9.6H7.8zM8.4,9H9V9.6H8.4zM10.2,9H10.8V9.6H10.2zM11.4,9H12V9.6H11.4zM12.6,9H13.2V9.6H12.6zM13.2,9H13.8V9.6H13.2zM15.6,9H16.2V9.6H15.6zM16.8,9H17.4V9.6H16.8zM17.4,9H18V9.6H17.4zM2.4,9.6H3V10.2H2.4zM3.6,9.6H4.2V10.2H3.6zM6,9.6H6.6V10.2H6zM7.8,9.6H8.4V10.2H7.8zM9.6,9.6H10.2V10.2H9.6zM10.8,9.6H11.4V10.2H10.8zM12,9.6H12.6V10.2H12zM13.2,9.6H13.8V10.2H13.2zM13.8,9.6H14.4V10.2H13.8zM14.4,9.6H15V10.2H14.4zM15.6,9.6H16.2V10.2H15.6zM16.8,9.6H17.4V10.2H16.8zM1.8,10.2H2.4V10.8H1.8zM2.4,10.2H3V10.8H2.4zM4.2,10.2H4.8V10.8H4.2zM4.8,10.2H5.4V10.8H4.8zM6.6,10.2H7.2V10.8H6.6zM7.2,10.2H7.8V10.8H7.2zM7.8,10.2H8.4V10.8H7.8zM9.6,10.2H10.2V10.8H9.6zM10.8,10.2H11.4V10.8H10.8zM12,10.2H12.6V10.8H12zM12.6,10.2H13.2V10.8H12.6zM13.2,10.2H13.8V10.8H13.2zM13.8,10.2H14.4V10.8H13.8zM14.4,10.2H15V10.8H14.4zM15.6,10.2H16.2V10.8H15.6zM16.8,10.2H17.4V10.8H16.8zM17.4,10.2H18V10.8H17.4zM2.4,10.8H3V11.4H2.4zM3.6,10.8H4.2V11.4H3.6zM4.8,10.8H5.4V11.4H4.8zM6,10.8H6.6V11.4H6zM7.2,10.8H7.8V11.4H7.2zM7.8,10.8H8.4V11.4H7.8zM8.4,10.8H9V11.4H8.4zM10.2,10.8H10.8V11.4H10.2zM12.6,10.8H13.2V11.4H12.6zM13.2,10.8H13.8V11.4H13.2zM13.8,10.8H14.4V11.4H13.8zM15.6,10.8H16.2V11.4H15.6zM16.2,10.8H16.8V11.4H16.2zM17.4,10.8H18V11.4H17.4zM0.6,11.4H1.2V12H0.6zM3.6,11.4H4.2V12H3.6zM4.2,11.4H4.8V12H4.2zM4.8,11.4H5.4V12H4.8zM6,11.4H6.6V12H6zM7.2,11.4H7.8V12H7.2zM7.8,11.4H8.4V12H7.8zM9,11.4H9.6V12H9zM10.8,11.4H11.4V12H10.8zM13.2,11.4H13.8V12H13.2zM13.8,11.4H14.4V12H13.8zM14.4,11.4H15V12H14.4zM16.8,11.4H17.4V12H16.8zM17.4,11.4H18V12H17.4zM1.2,12H1.8V12.6H1.2zM3,12H3.6V12.6H3zM3.6,12H4.2V12.6H3.6zM4.8,12H5.4V12.6H4.8zM6,12H6.6V12.6H6zM7.2,12H7.8V12.6H7.2zM7.8,12H8.4V12.6H7.8zM8.4,12H9V12.6H8.4zM9,12H9.6V12.6H9zM9.6,12H10.2V12.6H9.6zM10.8,12H11.4V12.6H10.8zM11.4,12H12V12.6H11.4zM12.6,12H13.2V12.6H12.6zM13.8,12H14.4V12.6H13.8zM15,12H15.6V12.6H15zM15.6,12H16.2V12.6H15.6zM16.8,12H17.4V12.6H16.8zM0.6,12.6H1.2V13.2H0.6zM1.8,12.6H2.4V13.2H1.8zM2.4,12.6H3V13.2H2.4zM3.6,12.6H4.2V13.2H3.6zM4.2,12.6H4.8V13.2H4.2zM5.4,12.6H6V13.2H5.4zM6,12.6H6.6V13.2H6zM7.2,12.6H7.8V13.2H7.2zM7.8,12.6H8.4V13.2H7.8zM9,12.6H9.6V13.2H9zM12,12.6H12.6V13.2H12zM12.6,12.6H13.2V13.2H12.6zM13.2,12.6H13.8V13.2H13.2zM13.8,12.6H14.4V13.2H13.8zM14.4,12.6H15V13.2H14.4zM15,12.6H15.6V13.2H15zM5.4,13.2H6V13.8H5.4zM7.2,13.2H7.8V13.8H7.2zM9,13.2H9.6V13.8H9zM10.2,13.2H10.8V13.8H10.2zM10.8,13.2H11.4V13.8H10.8zM11.4,13.2H12V13.8H11.4zM12,13.2H12.6V13.8H12zM12.6,13.2H13.2V13.8H12.6zM15,13.2H15.6V13.8H15zM16.2,13.2H16.8V13.8H16.2zM16.8,13.2H17.4V13.8H16.8zM17.4,13.2H18V13.8H17.4zM0.6,13.8H1.2V14.4H0.6zM1.2,13.8H1.8V14.4H1.2zM1.8,13.8H2.4V14.4H1.8zM2.4,13.8H3V14.4H2.4zM3,13.8H3.6V14.4H3zM3.6,13.8H4.2V14.4H3.6zM4.2,13.8H4.8V14.4H4.2zM6.6,13.8H7.2V14.4H6.6zM8.4,13.8H9V14.4H8.4zM10.8,13.8H11.4V14.4H10.8zM11.4,13.8H12V14.4H11.4zM12,13.8H12.6V14.4H12zM12.6,13.8H13.2V14.4H12.6zM13.8,13.8H14.4V14.4H13.8zM15,13.8H15.6V14.4H15zM15.6,13.8H16.2V14.4H15.6zM16.8,13.8H17.4V14.4H16.8zM17.4,13.8H18V14.4H17.4zM0.6,14.4H1.2V15H0.6zM4.2,14.4H4.8V15H4.2zM6.6,14.4H7.2V15H6.6zM7.2,14.4H7.8V15H7.2zM9.6,14.4H10.2V15H9.6zM10.2,14.4H10.8V15H10.2zM10.8,14.4H11.4V15H10.8zM11.4,14.4H12V15H11.4zM12,14.4H12.6V15H12zM12.6,14.4H13.2V15H12.6zM15,14.4H15.6V15H15zM15.6,14.4H16.2V15H15.6zM17.4,14.4H18V15H17.4zM0.6,15H1.2V15.6H0.6zM1.8,15H2.4V15.6H1.8zM2.4,15H3V15.6H2.4zM3,15H3.6V15.6H3zM4.2,15H4.8V15.6H4.2zM5.4,15H6V15.6H5.4zM6,15H6.6V15.6H6zM6.6,15H7.2V15.6H6.6zM7.2,15H7.8V15.6H7.2zM9.6,15H10.2V15.6H9.6zM10.2,15H10.8V15.6H10.2zM12.6,15H13.2V15.6H12.6zM13.2,15H13.8V15.6H13.2zM13.8,15H14.4V15.6H13.8zM14.4,15H15V15.6H14.4zM15,15H15.6V15.6H15zM17.4,15H18V15.6H17.4zM0.6,15.6H1.2V16.2H0.6zM1.8,15.6H2.4V16.2H1.8zM2.4,15.6H3V16.2H2.4zM3,15.6H3.6V16.2H3zM4.2,15.6H4.8V16.2H4.2zM6,15.6H6.6V16.2H6zM8.4,15.6H9V16.2H8.4zM10.2,15.6H10.8V16.2H10.2zM10.8,15.6H11.4V16.2H10.8zM14.4,15.6H15V16.2H14.4zM15,15.6H15.6V16.2H15zM16.2,15.6H16.8V16.2H16.2zM16.8,15.6H17.4V16.2H16.8zM17.4,15.6H18V16.2H17.4zM0.6,16.2H1.2V16.8H0.6zM1.8,16.2H2.4V16.8H1.8zM2.4,16.2H3V16.8H2.4zM3,16.2H3.6V16.8H3zM4.2,16.2H4.8V16.8H4.2zM5.4,16.2H6V16.8H5.4zM6.6,16.2H7.2V16.8H6.6zM10.2,16.2H10.8V16.8H10.2zM10.8,16.2H11.4V16.8H10.8zM12,16.2H12.6V16.8H12zM12.6,16.2H13.2V16.8H12.6zM14.4,16.2H15V16.8H14.4zM15,16.2H15.6V16.8H15zM15.6,16.2H16.2V16.8H15.6zM17.4,16.2H18V16.8H17.4zM0.6,16.8H1.2V17.4H0.6zM4.2,16.8H4.8V17.4H4.2zM6,16.8H6.6V17.4H6zM7.8,16.8H8.4V17.4H7.8zM10.8,16.8H11.4V17.4H10.8zM11.4,16.8H12V17.4H11.4zM12,16.8H12.6V17.4H12zM12.6,16.8H13.2V17.4H12.6zM13.8,16.8H14.4V17.4H13.8zM14.4,16.8H15V17.4H14.4zM15,16.8H15.6V17.4H15zM16.8,16.8H17.4V17.4H16.8zM0.6,17.4H1.2V18H0.6zM1.2,17.4H1.8V18H1.2zM1.8,17.4H2.4V18H1.8zM2.4,17.4H3V18H2.4zM3,17.4H3.6V18H3zM3.6,17.4H4.2V18H3.6zM4.2,17.4H4.8V18H4.2zM5.4,17.4H6V18H5.4zM6,17.4H6.6V18H6zM7.2,17.4H7.8V18H7.2zM7.8,17.4H8.4V18H7.8zM10.2,17.4H10.8V18H10.2zM10.8,17.4H11.4V18H10.8zM12,17.4H12.6V18H12zM12.6,17.4H13.2V18H12.6zM13.8,17.4H14.4V18H13.8zM14.4,17.4H15V18H14.4zM15,17.4H15.6V18H15zM16.8,17.4H17.4V18H16.8zM17.4,17.4H18V18H17.4z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><div><b>KOUSpace üyeleri:</b> GitHub kullanıcı adını bu forma gir, takımın GitHub organizasyonuna davet edileceksin.<br><a href="https://forms.gle/hrL2mdyhoSGbmqxQ8">https://forms.gle/hrL2mdyhoSGbmqxQ8</a></div></div>
 <h3>İki adımlı doğrulama (2FA)</h3>
-<p>Şifren çalınsa bile hesabına girilmesini engeller. GitHub, depolara katkı yapan herkes için 2FA’yı zorunlu tutar; bu yüzden en baştan aç.</p>
+<p>Şifren çalınsa bile hesabına girilmesini engeller. GitHub, repolara katkı yapan herkes için 2FA’yı zorunlu tutar; bu yüzden en baştan aç.</p>
 <ol class="adim"><li>Telefonuna bir doğrulama uygulaması kur: <b>Google Authenticator</b>, <b>Microsoft Authenticator</b> veya benzeri.</li>
 <li>GitHub’da sağ üstteki profil resmi → <b>Settings → Password and authentication</b> → <b>Enable two-factor authentication</b>.</li>
 <li>Ekrandaki QR kodu uygulamayla okut, uygulamada çıkan 6 haneli kodu GitHub’a gir.</li>
@@ -149,16 +243,16 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <div class="not">Kurtarma kodlarını ve şifreni kimseyle paylaşma. Hiç kimse bunları senden istemez.</div>
 
 <h2>6. GitHub’ı tarayıcıdan kullanmak</h2>
-<p>Hiçbir program kurmadan, sadece tarayıcıyla Git’in bütün temel fikirlerini deneyebilirsin: depo, commit, branch ve Pull Request.</p>
-<h3>Depo oluşturma</h3>
+<p>Hiçbir program kurmadan, sadece tarayıcıyla Git’in bütün temel fikirlerini deneyebilirsin: repo, commit, branch ve Pull Request.</p>
+<h3>Repo oluşturma</h3>
 <ol class="adim"><li>github.com’da sağ üstteki <b>+</b> → <b>New repository</b>.</li>
-<li><b>Repository name</b>: ör. <code>ilk-depom</code>. <b>Private</b> veya <b>Public</b> seç (emin değilsen Private).</li>
-<li><b>Add a README file</b> kutusunu işaretle → <b>Create repository</b>. Deponun sayfası açılır; README dosyası projenin vitrinidir.</li></ol>
+<li><b>Repository name</b>: ör. <code>ilk-repom</code>. <b>Private</b> veya <b>Public</b> seç (emin değilsen Private).</li>
+<li><b>Add a README file</b> kutusunu işaretle → <b>Create repository</b>. Reponun sayfası açılır; README dosyası projenin vitrinidir.</li></ol>
 <h3>Dosya düzenleme = commit</h3>
-<ol class="adim" style="counter-reset:a 3"><li>Depo sayfasında <code>README.md</code>’ye tıkla, sağ üstteki <b>kalem</b> simgesiyle düzenle.</li>
+<ol class="adim" style="counter-reset:a 3"><li>Repo sayfasında <code>README.md</code>’ye tıkla, sağ üstteki <b>kalem</b> simgesiyle düzenle.</li>
 <li>Bir şey yaz, sonra <b>Commit changes…</b> butonuna bas. Açılan kutuya ne yaptığını kısaca yaz: bu senin ilk <b>commit</b>’in.</li>
 <li>Yeni dosya için <b>Add file → Create new file</b>, bilgisayarındaki dosyalar için <b>Add file → Upload files</b>.</li>
-<li>Depo sayfasındaki <b>commits</b> (saat simgesi) bağlantısı tüm geçmişi gösterir: kim, ne zaman, ne değiştirdi. Bir commit’e tıklayınca eklenen satırlar yeşil, silinenler kırmızı görünür.</li></ol>
+<li>Repo sayfasındaki <b>commits</b> (saat simgesi) bağlantısı tüm geçmişi gösterir: kim, ne zaman, ne değiştirdi. Bir commit’e tıklayınca eklenen satırlar yeşil, silinenler kırmızı görünür.</li></ol>
 <h3>Dal açıp Pull Request ile katmak</h3>
 <ol class="adim" style="counter-reset:a 7"><li>Dosyayı düzenleyip <b>Commit changes…</b>’e bastığında <b>Create a new branch for this commit and start a pull request</b> seçeneğini seç, dala bir ad ver (ör. <code>ayse-readme-duzeltme</code>).</li>
 <li><b>Propose changes</b> → açılan sayfada başlık ve açıklama yaz → <b>Create pull request</b>.</li>
@@ -169,7 +263,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <h2>7. GitHub Desktop</h2>
 <p>Dosyalarla bilgisayarında çalışmak için en kolay yol <b>GitHub Desktop</b>’tır. Git’i ayrıca kurmana gerek yoktur; komut yazmadan, düğmelerle clone, commit, push, pull ve branch işlemlerini yaparsın.</p>
 <ol class="adim"><li><b>desktop.github.com</b> adresinden indir, kur ve GitHub hesabınla giriş yap (<b>Sign in to GitHub.com</b>).</li>
-<li><b>File → Clone repository</b>: listeden depoyu seç, bilgisayarda nereye ineceğini belirle.</li>
+<li><b>File → Clone repository</b>: listeden repoyu seç, bilgisayarda nereye ineceğini belirle.</li>
 <li>Üstteki <b>Current branch → New branch</b> ile kendi dalını aç.</li>
 <li>Dosyalarda çalış. Değişen dosyalar sol tarafta listelenir, sağda farklar renkli görünür (yeşil eklenen, kırmızı silinen).</li>
 <li>Sol altta <b>Summary</b> kutusuna commit mesajını yaz → <b>Commit to &lt;dal&gt;</b>.</li>
@@ -189,31 +283,31 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <p>Kod yazıyorsan (Python, Arduino, web) <b>Visual Studio Code</b> içinde Git hazır gelir; ayrı programa gerek kalmaz. Bunun için bilgisayarda Git kurulu olmalıdır (kurulum: son bölüm).</p>
 <ol class="adim"><li>VS Code’u code.visualstudio.com’dan kur.</li>
 <li>Sol alttaki <b>hesap simgesi</b> → <b>Sign in with GitHub</b>; tarayıcı açılır, izin ver.</li>
-<li>Depoyu açmak için: <b>Ctrl+Shift+P</b> → <b>Git: Clone</b> → depo adresini yapıştır veya listeden seç. Ya da daha önce indirdiğin klasörü <b>File → Open Folder</b> ile aç.</li>
+<li>Repoyu açmak için: <b>Ctrl+Shift+P</b> → <b>Git: Clone</b> → repo adresini yapıştır veya listeden seç. Ya da daha önce indirdiğin klasörü <b>File → Open Folder</b> ile aç.</li>
 <li>Soldaki <b>Source Control</b> simgesi (dallanan çizgi, <b>Ctrl+Shift+G</b>): değişen dosyalar burada listelenir. Dosyaya tıklayınca fark yan yana gösterilir.</li>
 <li>Dosyanın yanındaki <b>+</b> ile hazırla (add), üstteki kutuya mesaj yaz, <b>✓ Commit</b>.</li>
 <li><b>Sync Changes</b> butonu pull ve push’u birlikte yapar.</li>
 <li>Sol alttaki dal adına tıklayarak dal değiştirir veya yeni dal oluşturursun.</li>
 <li>İstersen <b>GitHub Pull Requests</b> eklentisini kur: PR’ları VS Code içinden açar ve incelersin.</li></ol>
-<div class="not"><b>Antigravity kullanıyorsan:</b> Google’ın <b>Antigravity</b> editörü VS Code tabanlıdır; Source Control paneli, commit, Sync Changes ve dal değiştirme yukarıdakiyle birebir aynı çalışır. Farkı, içinde yerleşik bir yapay zekâ ajanı (Gemini) olmasıdır: açık depoyu zaten görür, ayrıca bağlamana gerek yoktur.</div>
+<div class="not"><b>Antigravity kullanıyorsan:</b> Google’ın <b>Antigravity</b> editörü VS Code tabanlıdır; Source Control paneli, commit, Sync Changes ve dal değiştirme yukarıdakiyle birebir aynı çalışır. Farkı, içinde yerleşik bir yapay zekâ ajanı (Gemini) olmasıdır: açık repoyu zaten görür, ayrıca bağlamana gerek yoktur.</div>
 
-<h2>9. Depoyu yapay zekâ asistanına tanıtmak</h2>
-<p>Yapay zekâ asistanları, depodaki dosyaları görebildiklerinde çok daha doğru yardım eder: “bu fonksiyon ne yapıyor?”, “bu hatayı nasıl düzeltirim?”, “README’ye kurulum bölümü yaz” gibi. Depoyu tanıtmanın yaygın yolları:</p>
-<table><tr><th>Asistan</th><th>Depoyu nasıl bağlarsın?</th></tr>
-<tr><td><b>Claude</b> (claude.ai)</td><td>Bir <b>Project</b> oluştur → proje bilgisine <b>GitHub</b> ekle → hesabını bağla, depoyu ve gereken klasörleri seç. Tek seferlik sorularda sohbetteki <b>+</b> menüsünden de GitHub eklenebilir.</td></tr>
-<tr><td><b>ChatGPT</b></td><td><b>Settings → Apps / Connectors → GitHub</b> ile hesabını bağla, erişim vereceğin depoları seç. Sohbette <b>+</b> menüsünden GitHub’ı seçip depo hakkında soru sorarsın.</td></tr>
-<tr><td><b>Gemini</b></td><td>Sohbetteki <b>+</b> menüsü → <b>Import code</b> → GitHub depo adresini yapıştır (ilk seferde GitHub hesabını bağlarsın). Gemini depo dosyalarını okuyarak yanıt verir.</td></tr>
+<h2>9. Repoyu yapay zekâ asistanına tanıtmak</h2>
+<p>Yapay zekâ asistanları, repodaki dosyaları görebildiklerinde çok daha doğru yardım eder: “bu fonksiyon ne yapıyor?”, “bu hatayı nasıl düzeltirim?”, “README’ye kurulum bölümü yaz” gibi. Repoyu tanıtmanın yaygın yolları:</p>
+<table><tr><th>Asistan</th><th>Repoyu nasıl bağlarsın?</th></tr>
+<tr><td><b>Claude</b> (claude.ai)</td><td>Bir <b>Project</b> oluştur → proje bilgisine <b>GitHub</b> ekle → hesabını bağla, repoyu ve gereken klasörleri seç. Tek seferlik sorularda sohbetteki <b>+</b> menüsünden de GitHub eklenebilir.</td></tr>
+<tr><td><b>ChatGPT</b></td><td><b>Settings → Apps / Connectors → GitHub</b> ile hesabını bağla, erişim vereceğin repoları seç. Sohbette <b>+</b> menüsünden GitHub’ı seçip repo hakkında soru sorarsın.</td></tr>
+<tr><td><b>Gemini</b></td><td>Sohbetteki <b>+</b> menüsü → <b>Import code</b> → GitHub repo adresini yapıştır (ilk seferde GitHub hesabını bağlarsın). Gemini repo dosyalarını okuyarak yanıt verir.</td></tr>
 <tr><td><b>VS Code içinde</b></td><td><b>Claude Code</b>, <b>Codex</b> veya <b>Gemini Code Assist</b> eklentisini kur, hesabınla giriş yap. Açık klasör (workspace) otomatik bağlamdır.</td></tr>
-<tr><td><b>Antigravity</b></td><td>Depo klasörünü Antigravity’de aç; yerleşik ajan dosyaları kendisi okur. Ajan panelinden soru sorar veya görev verirsin. Claude Code eklentisi de kurulabilir.</td></tr>
+<tr><td><b>Antigravity</b></td><td>Repo klasörünü Antigravity’de aç; yerleşik ajan dosyaları kendisi okur. Ajan panelinden soru sorar veya görev verirsin. Claude Code eklentisi de kurulabilir.</td></tr>
 <tr><td><b>Herhangi bir sohbet</b></td><td>İlgili dosyanın içeriğini veya hata mesajını kopyalayıp yapıştır; ne amaçladığını ve ne denediğini de yaz.</td></tr></table>
 <h3>Commit mesajını yapay zekâya yazdırmak</h3>
-<p>İyi bir commit mesajı yazmak zor gelebilir. Depon bir asistana bağlıysa (ör. VS Code’da Claude Code, Codex veya Gemini Code Assist, ya da Antigravity’nin ajanı), değişikliklerini yaptıktan sonra sohbete şunu yazman yeterli:</p>
+<p>İyi bir commit mesajı yazmak zor gelebilir. Repon bir asistana bağlıysa (ör. VS Code’da Claude Code, Codex veya Gemini Code Assist, ya da Antigravity’nin ajanı), değişikliklerini yaptıktan sonra sohbete şunu yazman yeterli:</p>
 <pre>Commit edilmemiş değişikliklerime bak ve "feat: ..." / "fix: ..." / "docs: ..."
 biçiminde, Türkçe, tek satırlık bir commit mesajı öner.</pre>
 <p>Asistan bağlı değilse GitHub Desktop’ta sağda görünen farkları kopyalayıp herhangi bir sohbet asistanına aynı soruyla yapıştırabilirsin.</p>
 <div class="not">Önerilen mesajı <b>okumadan kullanma</b>: gerçekten yaptığın işi anlatıyor mu, kısa mı, Bölüm 10’daki kurala uyuyor mu? Mesaj yanlışsa düzelt; geçmişi okuyacak olan sensin ve ekibin.</div>
 <h3>Bulutta yapay zekâ ile çalışmak</h3>
-<p>Bazı asistanlar depoyu kendi bulut bilgisayarlarına klonlayıp işi orada yapar; senin bilgisayarında hiçbir şey kurulu olmasına gerek yoktur. Görevi yazarsın, asistan kodu değiştirir, test eder ve sonucu sana <b>Pull Request</b> olarak sunar. Sen PR’ı inceler, uygunsa birleştirirsin.</p>
+<p>Bazı asistanlar repoyu kendi bulut bilgisayarlarına klonlayıp işi orada yapar; senin bilgisayarında hiçbir şey kurulu olmasına gerek yoktur. Görevi yazarsın, asistan kodu değiştirir, test eder ve sonucu sana <b>Pull Request</b> olarak sunar. Sen PR’ı inceler, uygunsa birleştirirsin.</p>
 <div class="merkez"><svg viewBox="0 0 620 70" font-family="Calibri,sans-serif" font-size="11.5">
 <defs><marker id="z" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#000"/></marker></defs>
 <g fill="#f6f2ef" stroke="#8A4427" stroke-width="1.4"><rect x="5" y="15" width="130" height="40" rx="6"/><rect x="165" y="15" width="130" height="40" rx="6"/><rect x="325" y="15" width="130" height="40" rx="6"/></g>
@@ -221,12 +315,12 @@ biçiminde, Türkçe, tek satırlık bir commit mesajı öner.</pre>
 <g text-anchor="middle"><text x="70" y="39">Görevi yaz</text><text x="230" y="39">AI bulutta çalışır</text><text x="390" y="39">PR açılır</text><text x="550" y="39" fill="#fff" font-weight="bold">Sen incele, birleştir</text></g>
 <g stroke="#000"><line x1="137" y1="35" x2="161" y2="35" marker-end="url(#z)"/><line x1="297" y1="35" x2="321" y2="35" marker-end="url(#z)"/><line x1="457" y1="35" x2="481" y2="35" marker-end="url(#z)"/></g></svg></div>
 <table><tr><th>Araç</th><th>Nerede?</th></tr>
-<tr><td><b>Claude Code (web)</b></td><td>claude.ai/code → GitHub hesabını bağla, depoyu seç, görevi yaz.</td></tr>
-<tr><td><b>OpenAI Codex</b></td><td>chatgpt.com/codex → GitHub’ı bağla, ortam olarak depoyu seç, görevi yaz. ChatGPT hesabınla giriş yaparsın; aynı Codex’i VS Code eklentisi olarak bilgisayarında da kullanabilir, görevi buluta gönderebilirsin.</td></tr>
+<tr><td><b>Claude Code (web)</b></td><td>claude.ai/code → GitHub hesabını bağla, repoyu seç, görevi yaz.</td></tr>
+<tr><td><b>OpenAI Codex</b></td><td>chatgpt.com/codex → GitHub’ı bağla, ortam olarak repoyu seç, görevi yaz. ChatGPT hesabınla giriş yaparsın; aynı Codex’i VS Code eklentisi olarak bilgisayarında da kullanabilir, görevi buluta gönderebilirsin.</td></tr>
 </table>
 <p style="font-size:9.5pt;color:#555">Menü adları ve ücretsiz kullanım koşulları zamanla değişebilir; bulamazsan aracın kendi yardım sayfasına bak.</p>
-<div class="not"><b>Kurallar</b><ol style="margin:3px 0 2px;padding-left:20px"><li>Şifre, token, API anahtarı ve kişisel bilgileri asla yapay zekâya verme, depoya da koyma.</li><li>Asistanın önerdiği komutu çalıştırmadan, açtığı PR’ı birleştirmeden önce ne yaptığını anla. Anlamadıysan sor.</li><li>Bulut asistanlarına sadece gereken depolara erişim ver.</li><li>Yazdığın her satırın sorumluluğu sende.</li></ol></div>
-<p><b>İpucu:</b> Deponun kökünde iyi bir <code>README.md</code> (proje ne yapar, nasıl kurulur, klasörler ne içerir) hem insanlara hem yapay zekâya projeyi en hızlı anlatan dosyadır.</p>
+<div class="not"><b>Kurallar</b><ol style="margin:3px 0 2px;padding-left:20px"><li>Şifre, token, API anahtarı ve kişisel bilgileri asla yapay zekâya verme, repoya da koyma.</li><li>Asistanın önerdiği komutu çalıştırmadan, açtığı PR’ı birleştirmeden önce ne yaptığını anla. Anlamadıysan sor.</li><li>Bulut asistanlarına sadece gereken repolara erişim ver.</li><li>Yazdığın her satırın sorumluluğu sende.</li></ol></div>
+<p><b>İpucu:</b> Reponun kökünde iyi bir <code>README.md</code> (proje ne yapar, nasıl kurulur, klasörler ne içerir) hem insanlara hem yapay zekâya projeyi en hızlı anlatan dosyadır.</p>
 
 <h2>10. Altın kurallar</h2>
 <p>Git’i doğru kullanmak birkaç alışkanlıktan ibarettir. Bu altı kurala uyarsan sorunların çoğu hiç yaşanmaz.</p>
@@ -234,7 +328,7 @@ biçiminde, Türkçe, tek satırlık bir commit mesajı öner.</pre>
 .kural{display:flex;gap:9px;border:1px solid #d9cbc3;border-radius:6px;padding:7px 9px;page-break-inside:avoid;font-size:10pt;line-height:1.35}
 .kno{flex:none;width:22px;height:22px;border-radius:50%;background:#8A4427;color:#fff;text-align:center;line-height:22px;font-weight:bold}
 .iyi{color:#2e6b33;font-family:Consolas,monospace;font-size:9pt}.kotu{color:#a33;font-family:Consolas,monospace;font-size:9pt}.kucuk{font-size:9pt;color:#555}</style>
-<div class="kurallar"><div class='kural'><div class='kno'>1</div><div><b>Başlamadan önce Pull</b><br>Her çalışmaya ekibin son hâlini alarak başla (Desktop’ta <b>Fetch → Pull origin</b>). Eski bir kopya üzerinde çalışmak çakışmaların bir numaralı sebebidir.</div></div><div class='kural'><div class='kno'>2</div><div><b>Göndermeden önce bak</b><br>Commit’ten önce farkları oku. Bilerek yapmadığın değişikliği gönderme, <b>Discard</b> et. Bölüm 7’deki tabloyu hatırla.</div></div><div class='kural'><div class='kno'>3</div><div><b>Küçük ve sık commit</b><br>Bir iş = bir commit. “Gün sonu her şeyi tek seferde” yerine her anlamlı adımda kaydet; hata olursa geri dönmek kolaylaşır.</div></div><div class='kural'><div class='kno'>4</div><div><b>Anlaşılır mesaj</b><br>Mesaj türle başlasın, ne yaptığını söylesin.<br><span class='iyi'>✓ fix: kütle birimi düzeltildi</span><br><span class='kotu'>✗ güncelleme &nbsp; ✗ asdf &nbsp; ✗ son hali</span><br><span class='kucuk'>Türler: <b>feat</b> yeni özellik · <b>fix</b> düzeltme · <b>docs</b> doküman · <b>chore</b> bakım</span></div></div><div class='kural'><div class='kno'>5</div><div><b>main’e doğrudan dokunma</b><br>Ortak depolarda her iş kendi dalında yapılır ve PR ile gelir. Dal adı: <b>adın-yaptığın-iş</b>.<br><span class='iyi'>✓ ayse-kutle-duzeltme</span> <span class='kotu'>✗ deneme2</span></div></div><div class='kural'><div class='kno'>6</div><div><b>Gizli bilgi yok</b><br>Şifre, token, API anahtarı ve kişisel veriler asla depoya girmez. Bir kez push edilen bilgi geçmişte kalır; yanlışlıkla gönderdiysen hemen haber ver.</div></div></div>
+<div class="kurallar"><div class='kural'><div class='kno'>1</div><div><b>Başlamadan önce Pull</b><br>Her çalışmaya ekibin son hâlini alarak başla (Desktop’ta <b>Fetch → Pull origin</b>). Eski bir kopya üzerinde çalışmak çakışmaların bir numaralı sebebidir.</div></div><div class='kural'><div class='kno'>2</div><div><b>Göndermeden önce bak</b><br>Commit’ten önce farkları oku. Bilerek yapmadığın değişikliği gönderme, <b>Discard</b> et. Bölüm 7’deki tabloyu hatırla.</div></div><div class='kural'><div class='kno'>3</div><div><b>Küçük ve sık commit</b><br>Bir iş = bir commit. “Gün sonu her şeyi tek seferde” yerine her anlamlı adımda kaydet; hata olursa geri dönmek kolaylaşır.</div></div><div class='kural'><div class='kno'>4</div><div><b>Anlaşılır mesaj</b><br>Mesaj türle başlasın, ne yaptığını söylesin.<br><span class='iyi'>✓ fix: kütle birimi düzeltildi</span><br><span class='kotu'>✗ güncelleme &nbsp; ✗ asdf &nbsp; ✗ son hali</span><br><span class='kucuk'>Türler: <b>feat</b> yeni özellik · <b>fix</b> düzeltme · <b>docs</b> doküman · <b>chore</b> bakım</span></div></div><div class='kural'><div class='kno'>5</div><div><b>main’e doğrudan dokunma</b><br>Ortak repolarda her iş kendi dalında yapılır ve PR ile gelir. Dal adı: <b>adın-yaptığın-iş</b>.<br><span class='iyi'>✓ ayse-kutle-duzeltme</span> <span class='kotu'>✗ deneme2</span></div></div><div class='kural'><div class='kno'>6</div><div><b>Gizli bilgi yok</b><br>Şifre, token, API anahtarı ve kişisel veriler asla repoya girmez. Bir kez push edilen bilgi geçmişte kalır; yanlışlıkla gönderdiysen hemen haber ver.</div></div></div>
 <h2 class="pb">11. Komut satırı (meraklısına)</h2>
 <p>Buraya kadar anlattığın her şeyin arkasında aslında Git komutları çalışır. Komut satırı ilk başta korkutucu görünebilir ama hızlıdır ve her bilgisayarda aynıdır. Bu bölüm isteğe bağlıdır.</p>
 <h3>Kurulum</h3>
@@ -245,7 +339,7 @@ git config --global user.email "sen@ornek.com"   # GitHub'da kullanacağın e-po
 <h3>İlk deneme</h3>
 <pre>mkdir deneme
 cd deneme
-git init                      # bu klasörü Git deposu yap
+git init                      # bu klasörü Git reposu yap
 # not.txt dosyası oluştur, içine bir şey yaz
 git status                    # Git neyin değiştiğini söyler
 git add not.txt               # hazırlığa al
@@ -253,7 +347,7 @@ git commit -m "ilk not eklendi"
 git log --oneline             # geçmişi gör</pre>
 <h3>Temel komutlar</h3>
 <table><tr><th>Komut</th><th>Ne zaman?</th></tr>
-<tr><td><code>git clone &lt;adres&gt;</code></td><td>Bir depoyu ilk kez bilgisayarına indirirken (bir kez).</td></tr>
+<tr><td><code>git clone &lt;adres&gt;</code></td><td>Bir repoyu ilk kez bilgisayarına indirirken (bir kez).</td></tr>
 <tr><td><code>git pull</code></td><td>Çalışmaya başlamadan önce: başkalarının değişikliklerini al.</td></tr>
 <tr><td><code>git status</code></td><td>Ne değişti? Her an çalıştırabilirsin, zararsızdır.</td></tr>
 <tr><td><code>git add &lt;dosya&gt;</code></td><td>Değişikliği bir sonraki kayda hazırla.</td></tr>
@@ -271,27 +365,27 @@ git commit -m "feat: apogee hesabı eklendi"
 git push -u origin adsoyad-apogee-hesabi</pre>
 <p>İlk <code>clone</code> veya <code>push</code>’ta tarayıcı açılır ve GitHub hesabınla giriş yaparsın; Git bunu hatırlar. Push ettikten sonra GitHub sayfasında <b>Compare &amp; pull request</b> butonu çıkar: tıkla, ne yaptığını yaz, PR’ı aç. İnceleme ve onaydan sonra değişikliğin ana dala (<code>main</code>) katılır.</p>
 
-<h2 class="pb">Uygulama: İlk deponu aç</h2>
-<p>Küçük bir depo açıp içine bir metin dosyası koyacak, bilgisayarına indirip değiştirecek ve geri göndereceksin.</p>
+<h2 class="pb">Uygulama: İlk reponu aç</h2>
+<p>Küçük bir repo açıp içine bir metin dosyası koyacak, bilgisayarına indirip değiştirecek ve geri göndereceksin.</p>
 <h3>Hazırlık</h3>
 <ol class="adim"><li>GitHub hesabını aç, 2FA’yı etkinleştir, kurtarma kodlarını kaydet.</li></ol>
-<h3>Tarayıcıda: depoyu aç</h3>
-<ol class="adim" style="counter-reset:a 1"><li><b>Kendi kişisel hesabında</b> <code>git-deneme</code> adında yeni bir depo oluştur (<b>Add a README file</b> işaretli). Takımın organizasyonunda değil: sağ üstte <b>+ → New repository</b>, <b>Owner</b> kısmında kendi kullanıcı adın seçili olsun.</li>
+<h3>Tarayıcıda: repoyu aç</h3>
+<ol class="adim" style="counter-reset:a 1"><li><b>Kendi kişisel hesabında</b> <code>git-deneme</code> adında yeni bir repo oluştur (<b>Add a README file</b> işaretli). Takımın organizasyonunda değil: sağ üstte <b>+ → New repository</b>, <b>Owner</b> kısmında kendi kullanıcı adın seçili olsun.</li>
 <li><b>Add file → Create new file</b> ile <code>ad-soyad.txt</code> adında bir dosya oluştur. İçine adını ve soyadını yaz, <b>Commit changes…</b></li></ol>
 <h3>GitHub Desktop ile: indir, değiştir, gönder</h3>
-<ol class="adim" style="counter-reset:a 3"><li>GitHub Desktop’u kur, giriş yap, <code>git-deneme</code>’yi <b>clone</b>’la. Depo bilgisayarına inmiş oldu.</li>
-<li>Bilgisayarındaki depo klasöründe <code>ad-soyad.txt</code>’yi Not Defteri ile aç, altına bir satır ekle (ör. hangi ekipte olduğun) ve kaydet.</li>
+<ol class="adim" style="counter-reset:a 3"><li>GitHub Desktop’u kur, giriş yap, <code>git-deneme</code>’yi <b>clone</b>’la. Repo bilgisayarına inmiş oldu.</li>
+<li>Bilgisayarındaki repo klasöründe <code>ad-soyad.txt</code>’yi Not Defteri ile aç, altına bir satır ekle (ör. hangi ekipte olduğun) ve kaydet.</li>
 <li>Desktop’ta değişikliği gör, bir mesaj yazıp <b>Commit</b>, sonra <b>Push origin</b>.</li>
 <li>GitHub’da dosyanın <b>History</b>’sine gir: eklediğin satır yeşil görünür. Versiyon kontrolü tam olarak bu.</li>
 <li>Dosyada bir şeyi bozacak şekilde değiştir ve kaydet. Desktop’ta değişikliği gör ama commit <b>etme</b>: dosyaya sağ tıkla → <b>Discard changes…</b> Dosyanın eski hâline döndüğünü kontrol et.</li>
 <li>Şimdi doğru bir değişiklik yap: dosyaya bir satır daha ekle (ör. bu dönem öğrenmek istediğin bir şey), kaydet. Commit et ve tekrar <b>Push origin</b>. GitHub’da dosyanın son hâline ve <b>History</b>’sine bak: bozduğun ve geri aldığın değişiklik orada yok, sadece commit ettiklerin var.</li></ol>
-<p><b>Bitti mi?</b> GitHub’da <code>git-deneme</code> deposunda <code>ad-soyad.txt</code> son hâliyle duruyorsa ve <b>commits</b> listesinde en az 4 kayıt varsa evet.</p>
+<p><b>Bitti mi?</b> GitHub’da <code>git-deneme</code> reposunda <code>ad-soyad.txt</code> son hâliyle duruyorsa ve <b>commits</b> listesinde en az 4 kayıt varsa evet.</p>
 <h2>Sık karşılaşılan sorunlar</h2>
 <table><tr><th>Sorun</th><th>Çözüm</th></tr>
-<tr><td>“Commit changes” butonu yok / düzenleyemiyorum</td><td>Başkasının deposundasın ve yazma iznin yok. Kendi deponda dene ya da sahibinden seni eklemesini iste.</td></tr>
-<tr><td>Desktop’ta depo listesi boş</td><td>File → Options → Accounts’tan doğru GitHub hesabıyla giriş yaptığını kontrol et.</td></tr>
+<tr><td>“Commit changes” butonu yok / düzenleyemiyorum</td><td>Başkasının reposundasın ve yazma iznin yok. Kendi reponda dene ya da sahibinden seni eklemesini iste.</td></tr>
+<tr><td>Desktop’ta repo listesi boş</td><td>File → Options → Accounts’tan doğru GitHub hesabıyla giriş yaptığını kontrol et.</td></tr>
 <tr><td>Push reddedildi</td><td>Önce başkalarının değişikliklerini al (Desktop’ta <b>Pull origin</b>), sonra tekrar push.</td></tr>
-<tr><td>Depoyu göremiyorum / erişimim yok</td><td>Depo private ise sahibinin seni eklemesi gerekir. Gelen daveti e-postandan kabul ettin mi?</td></tr>
+<tr><td>Repoyu göremiyorum / erişimim yok</td><td>Repo private ise sahibinin seni eklemesi gerekir. Gelen daveti e-postandan kabul ettin mi?</td></tr>
 <tr><td>Pull sırasında “conflict” çıktı</td><td>Aynı satırı iki kişi değiştirmiş. R-04 Bölüm 2’ye bak.</td></tr>
 <tr><td>Yanlışlıkla commit attım</td><td>Push etmediysen <b>Undo</b>; push ettiysen <b>Revert changes in commit</b> (Bölüm 7).</td></tr><tr><td><code>git</code> komutu bulunamadı (komut satırı)</td><td>Git kurulu değil ya da terminal kurulumdan önce açılmış. Kur, terminali kapatıp aç.</td></tr></table>
 

@@ -20,7 +20,7 @@ ul li{margin-bottom:2px}.pb{page-break-before:always}</style></head><body>
 <div class="ust"><img src="../sablonlar/gorsel/logo-acik.png"><div class="kurum"><div>KOCAELİ ÜNİVERSİTESİ</div><div>KOUSpace Roket Takımı</div></div></div><div class="bakir"></div>
 <div class="etiket">REHBER R-04</div><h1>Git İleri Seviye</h1>
 <div class="alan"><span>Seviye</span><span>:</span><span>Orta (isteğe bağlı)</span><span>Süre</span><span>:</span><span>~60 dk (anlatım + ikili uygulama)</span><span>Gerekenler</span><span>:</span><span>R-03 bitmiş olmalı, bir çalışma arkadaşı</span></div><div class="gri"></div>
-<p>R-03’ü bitirdiysen ve takımla birlikte çalışmaya hazırsan: dal ağacını okumak, çakışma çözmek, hataları geri almak, iyi Pull Request açıp incelemek ve depoyu düzenli tutmak. Yine önce tarayıcı ve GitHub Desktop, komutlar en sonda.</p>
+<p>R-03’ü bitirdiysen ve takımla birlikte çalışmaya hazırsan: dal ağacını okumak, çakışma çözmek, hataları geri almak, iyi Pull Request açıp incelemek ve repoyu düzenli tutmak. Yine önce tarayıcı ve GitHub Desktop, komutlar en sonda.</p>
 <style>
 svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break-inside:avoid}
 .adim{counter-reset:a;list-style:none;padding-left:0}.adim li{counter-increment:a;margin:4px 0 4px 26px;position:relative}
@@ -29,7 +29,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 </style>
 
 <h2>1. Geçmişi ve dalları okumak</h2>
-<p>R-03’te her commit’in projenin bir fotoğrafı olduğunu, dalların da ana projeden ayrılan kollar olduğunu gördün. Gerçek bir takım deposunda aynı anda birçok dal açık olur ve geçmiş bir ağaç gibi görünür:</p>
+<p>R-03’te her commit’in projenin bir fotoğrafı olduğunu, dalların da ana projeden ayrılan kollar olduğunu gördün. Gerçek bir takım reposunda aynı anda birçok dal açık olur ve geçmiş bir ağaç gibi görünür:</p>
 <div class="merkez"><svg viewBox="0 0 620 170" font-family="Calibri,sans-serif" font-size="11.5">
 <defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#555"/></marker></defs>
 <line x1="20" y1="120" x2="600" y2="120" stroke="#555" stroke-width="2.5" marker-end="url(#m)"/>
@@ -42,7 +42,7 @@ svg{max-width:100%;height:auto}.merkez{text-align:center;margin:8px 0;page-break
 <text x="135" y="48" fill="#8A4427">ayse-kutle-duzeltme</text>
 <text x="330" y="45" fill="#2e6b8a">mehmet-apogee-hesabi</text>
 <g text-anchor="middle" font-size="10.5"><text x="340" y="145">Ayşe’nin PR’ı birleşti</text><text x="530" y="145">Mehmet’in PR’ı birleşti</text></g></svg></div>
-<p>GitHub’da bu ağacı görmek için deponun <b>Insights → Network</b> sayfasına, sadece commit listesi için <b>commits</b> bağlantısına bakabilirsin. GitHub Desktop’ta <b>History</b> sekmesi seçili dalın geçmişini gösterir.</p>
+<p>GitHub’da bu ağacı görmek için reponun <b>Insights → Network</b> sayfasına, sadece commit listesi için <b>commits</b> bağlantısına bakabilirsin. GitHub Desktop’ta <b>History</b> sekmesi seçili dalın geçmişini gösterir.</p>
 <h3>Fetch ve Pull farkı</h3>
 <table><tr><th></th><th>Ne yapar?</th><th>Desktop’ta</th></tr>
 <tr><td><b>Fetch</b></td><td>GitHub’da yeni bir şey var mı diye <b>bakar</b>, indirir ama dosyalarına dokunmaz. Zararsızdır.</td><td>Fetch origin</td></tr>
@@ -74,7 +74,7 @@ max_irtifa = 3500             ← diğer dalın hâli
 <tr><td>Yarım işim var ama acil başka dala geçmem lazım</td><td>Desktop’ta dal değiştirirken <b>Leave my changes</b> yerine <b>Stash</b> seçeneğini seç veya <b>Branch → Stash all changes</b>. Geri döndüğünde <b>Stashed changes → Restore</b>. Değişikliklerin bir kenarda saklanır, kaybolmaz.</td></tr>
 <tr><td>Son commit mesajını yanlış yazdım / bir dosyayı unuttum (push etmedim)</td><td>Desktop’ta <b>History</b>’de son commit’e sağ tık → <b>Amend commit…</b> Mesajı düzelt veya unuttuğun dosyayı ekle.</td></tr>
 <tr><td>Bir dosyanın eski hâline ihtiyacım var</td><td>GitHub’da dosyayı aç → <b>History</b> → istediğin commit’te <b>View file</b> (<b>&lt;&gt;</b>) → içeriği kopyala veya <b>Raw</b> ile indir.</td></tr>
-<tr><td>Push ettiğim commit hatalı</td><td><b>Revert changes in commit</b> (R-03 Bölüm 7). Geçmişi silmez, hatayı geri alan yeni bir commit ekler; paylaşılmış depolarda doğru yol budur.</td></tr>
+<tr><td>Push ettiğim commit hatalı</td><td><b>Revert changes in commit</b> (R-03 Bölüm 7). Geçmişi silmez, hatayı geri alan yeni bir commit ekler; paylaşılmış repolarda doğru yol budur.</td></tr>
 <tr><td>Birleşmiş bir PR’ı geri almak istiyorum</td><td>GitHub’da PR sayfasının altında <b>Revert</b> butonu vardır: geri alan yeni bir PR açar.</td></tr></table>
 <div class="not"><b>Altın kural:</b> Push edilmiş geçmişi silmeye çalışma (force push vb.); başkalarının bilgisayarındaki kopyaları bozar. Her zaman Revert kullan. Emin değilsen sor.</div>
 
@@ -102,22 +102,22 @@ olcumler.csv’nin birimi değişti (g).</pre>
 <li>Mümkünse dalı kendi bilgisayarında açıp dene (Desktop’ta dalı seçmen yeterli).</li></ol>
 <div class="not"><b>Review kuralları:</b> Yorumlar kişiye değil koda: “Bu yanlış” yerine “Burada birim g mi kg mı? Şöyle olabilir mi…”. İncelemeyi en geç <b>3 gün</b> içinde yap; yapamayacaksan haber ver. PR’ı <b>sahibi</b> birleştirir.</div>
 
-<h2>5. Depo düzeni</h2>
+<h2>5. Repo düzeni</h2>
 <h3>.gitignore: takip edilmeyecek dosyalar</h3>
-<p>Her dosya depoya girmemeli: geçici dosyalar, derleme çıktıları, büyük veri dosyaları, şifre içeren ayar dosyaları. Deponun kökündeki <code>.gitignore</code> dosyasına yazılan dosyaları Git görmezden gelir.</p>
+<p>Her dosya repoya girmemeli: geçici dosyalar, derleme çıktıları, büyük veri dosyaları, şifre içeren ayar dosyaları. Reponun kökündeki <code>.gitignore</code> dosyasına yazılan dosyaları Git görmezden gelir.</p>
 <pre># .gitignore örneği
 __pycache__/
 *.tmp
 build/
 .env            # şifre/anahtar içeren dosyalar</pre>
-<p>Desktop’ta: değişiklik listesinde bir dosyaya sağ tık → <b>Ignore file</b> veya <b>Ignore all .xxx files</b>. GitHub’da depo oluştururken <b>Add .gitignore</b> listesinden hazır şablon (ör. Python) seçebilirsin.</p>
+<p>Desktop’ta: değişiklik listesinde bir dosyaya sağ tık → <b>Ignore file</b> veya <b>Ignore all .xxx files</b>. GitHub’da repo oluştururken <b>Add .gitignore</b> listesinden hazır şablon (ör. Python) seçebilirsin.</p>
 <div class="not">Bir dosya zaten commit’lendiyse .gitignore’a eklemek onu geçmişten silmez. Şifre gibi gizli bir bilgi push edildiyse hemen haber ver ve o şifreyi değiştir.</div>
 <h3>Büyük ve ikili (binary) dosyalar</h3>
-<p>CAD, OpenRocket, PDF, resim gibi dosyalar depoda saklanabilir ama Git içlerindeki farkı satır satır gösteremez ve iki kişinin değişikliğini birleştiremez. Bu yüzden bu tür dosyaları <b>aynı anda tek kişi</b> düzenlesin ve commit mesajında ne değiştiğini açıkça yaz. 100 MB’tan büyük dosyalar GitHub’a normal yolla yüklenemez.</p>
+<p>CAD, OpenRocket, PDF, resim gibi dosyalar repoda saklanabilir ama Git içlerindeki farkı satır satır gösteremez ve iki kişinin değişikliğini birleştiremez. Bu yüzden bu tür dosyaları <b>aynı anda tek kişi</b> düzenlesin ve commit mesajında ne değiştiğini açıkça yaz. 100 MB’tan büyük dosyalar GitHub’a normal yolla yüklenemez.</p>
 <h3>Sürüm etiketleri (Releases)</h3>
 <p>Önemli bir noktayı (ör. “ilk uçuş yazılımı”) işaretlemek için GitHub’da sağdaki <b>Releases → Create a new release</b>: bir etiket adı (<code>v1.0</code>) ve açıklama yaz. O anki hâl kalıcı olarak indirilebilir kalır.</p>
 <h3>CODEOWNERS</h3>
-<p>Deponun <code>.github/CODEOWNERS</code> dosyası hangi klasörü kimin inceleyeceğini belirler. Örneğin <code>/elektronik/ @ayse</code> yazılırsa o klasöre dokunan her PR’da Ayşe otomatik olarak reviewer olur.</p>
+<p>Reponun <code>.github/CODEOWNERS</code> dosyası hangi klasörü kimin inceleyeceğini belirler. Örneğin <code>/elektronik/ @ayse</code> yazılırsa o klasöre dokunan her PR’da Ayşe otomatik olarak reviewer olur.</p>
 
 <h2 class="pb">6. Komut satırında ileri komutlar (meraklısına)</h2>
 <p>Yukarıdaki her şeyin komut satırı karşılıkları. R-03 Bölüm 11’deki temel komutları bildiğini varsayar.</p>
@@ -146,13 +146,13 @@ git commit                      # merge commit'i
 git push</pre>
 
 <h2 class="pb">Uygulama: Bilerek çakışma (≈40 dk, ikili)</h2>
-<p>İki kişi aynı depoda çalışıp bilerek bir çakışma çıkaracak, sonra onu çözecek ve birbirinin PR’ını inceleyecek. A ve B olarak ayrılın.</p>
+<p>İki kişi aynı repoda çalışıp bilerek bir çakışma çıkaracak, sonra onu çözecek ve birbirinin PR’ını inceleyecek. A ve B olarak ayrılın.</p>
 <h3>Hazırlık</h3>
-<ol class="adim"><li><b>A:</b> GitHub’da <code>cakisma-deneme</code> adında, README’li yeni bir depo aç. İçine <code>ayarlar.txt</code> dosyası ekle: <pre>max_irtifa = 3000
+<ol class="adim"><li><b>A:</b> GitHub’da <code>cakisma-deneme</code> adında, README’li yeni bir repo aç. İçine <code>ayarlar.txt</code> dosyası ekle: <pre>max_irtifa = 3000
 parasut_cap_cm = 90
 motor = H128</pre></li>
 <li><b>A:</b> <b>Settings → Collaborators → Add people</b> ile B’yi ekle. <b>B:</b> daveti kabul et.</li>
-<li>İkiniz de depoyu GitHub Desktop ile clone’layın.</li></ol>
+<li>İkiniz de repoyu GitHub Desktop ile clone’layın.</li></ol>
 <h3>Çakışmayı oluşturun</h3>
 <ol class="adim" style="counter-reset:a 3"><li><b>A:</b> <code>a-irtifa</code> dalını aç, <code>max_irtifa</code>’yı <code>3200</code> yap, commit + push, PR aç.</li>
 <li><b>B:</b> <code>b-irtifa</code> dalını aç, aynı satırı <code>3500</code> yap ve <code>motor</code>’u <code>H180</code> yap, commit + push, PR aç.</li>
@@ -171,6 +171,6 @@ motor = H128</pre></li>
 <tr><td>Çakışmayı çözdüm ama Desktop hâlâ “conflicted” diyor</td><td>Dosyada <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> işaretlerinden biri kalmış olabilir; dosyayı kaydettiğinden de emin ol.</td></tr>
 <tr><td>Yanlış dalda çalıştım, değişiklikler commit’lenmedi</td><td>Doğru dala geçerken Desktop sorar: <b>Bring my changes to &lt;dal&gt;</b> seç.</td></tr>
 <tr><td>Push “rejected” diyor</td><td>GitHub’da senin bilgisayarında olmayan commit’ler var. Önce <b>Pull origin</b>, sonra push.</td></tr>
-<tr><td>Büyük dosya yüklenmiyor</td><td>100 MB sınırını aşıyor olabilir. Dosyayı depoya koymak yerine paylaşılan bir sürücüde tut, linkini README’ye yaz.</td></tr>
+<tr><td>Büyük dosya yüklenmiyor</td><td>100 MB sınırını aşıyor olabilir. Dosyayı repoya koymak yerine paylaşılan bir sürücüde tut, linkini README’ye yaz.</td></tr>
 <tr><td>Gizli bilgiyi push ettim</td><td>Hemen o şifreyi/anahtarı değiştir (iptal et) ve ekibe haber ver. Geçmişten silmek tek başına yetmez.</td></tr></table>
 </body></html>
